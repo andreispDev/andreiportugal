@@ -24,8 +24,6 @@ export const solarIconNames = [
   "programming-bold-duotone",
   "cpu-bolt-bold-duotone",
   "history-bold-duotone",
-  "minimize-square-3-bold-duotone",
-  "maximize-square-3-bold-duotone",
   "user-rounded-bold-duotone",
   "radar-2-bold-duotone",
   "lock-keyhole-minimalistic-bold-duotone",

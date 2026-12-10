@@ -26,13 +26,13 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8f4ee" },
-    { media: "(prefers-color-scheme: dark)", color: "#140a05" },
+    { media: "(prefers-color-scheme: light)", color: "#f3f7f6" },
+    { media: "(prefers-color-scheme: dark)", color: "#04110f" },
   ],
 };
 
-// Applied before first paint so theme and density never flash.
-const boot = `(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;var s=localStorage.getItem('density');if(s==='comfortable')d.dataset.density=s;var p=localStorage.getItem('palette');if(/^(stone|zinc|slate|sage|mocha)$/.test(p))d.dataset.palette=p;}catch(e){d.dataset.theme='dark'}})();`;
+// Applied before first paint so the theme never flashes.
+const boot = `(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;}catch(e){d.dataset.theme='dark'}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

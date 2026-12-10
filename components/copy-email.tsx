@@ -22,7 +22,8 @@ export function CopyEmail({ email, icons }: { email: string; icons: { copy: Reac
         $
       </span>
       <a href={`mailto:${email}`} className="truncate hover:underline hover:underline-offset-4">
-        mail {email}
+        <span className="hidden sm:inline">mail </span>
+        {email}
       </a>
       <button
         type="button"

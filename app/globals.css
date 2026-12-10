@@ -3,93 +3,24 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* ---------- Tokens ---------- */
-/* Palettes: each theme is an 11-step neutral ramp (Tailwind-style 50–950).
-   Light/dark tokens below are derived from whichever ramp is active. */
-:root,
-:root[data-palette="ember"] {
-  --c50: #f8f4ee;
-  --c100: #f1e9df;
-  --c200: #e6d9ca;
-  --c300: #d4c1ab;
-  --c400: #a8907a;
-  --c500: #7d6553;
-  --c600: #5e4a3c;
-  --c700: #46362b;
-  --c800: #2c1e15;
-  --c900: #1a0e08;
-  --c950: #110804;
-}
-:root[data-palette="stone"] {
-  --c50: #fafaf9;
-  --c100: #f5f5f4;
-  --c200: #e7e5e4;
-  --c300: #d6d3d1;
-  --c400: #a8a29e;
-  --c500: #78716c;
-  --c600: #57534e;
-  --c700: #44403c;
-  --c800: #292524;
-  --c900: #1c1917;
-  --c950: #0c0a09;
-}
-:root[data-palette="zinc"] {
-  --c50: #fafafa;
-  --c100: #f4f4f5;
-  --c200: #e4e4e7;
-  --c300: #d4d4d8;
-  --c400: #a1a1aa;
-  --c500: #71717a;
-  --c600: #52525b;
-  --c700: #3f3f46;
-  --c800: #27272a;
-  --c900: #18181b;
-  --c950: #09090b;
-}
-:root[data-palette="slate"] {
-  --c50: #f8fafc;
-  --c100: #f1f5f9;
-  --c200: #e2e8f0;
-  --c300: #cbd5e1;
-  --c400: #94a3b8;
-  --c500: #64748b;
-  --c600: #475569;
-  --c700: #334155;
-  --c800: #1e293b;
-  --c900: #0f172a;
-  --c950: #020617;
-}
-:root[data-palette="sage"] {
-  --c50: #f6f7f5;
-  --c100: #eef0ec;
-  --c200: #dde2d9;
-  --c300: #c2cbbd;
-  --c400: #95a38e;
-  --c500: #6d7c66;
-  --c600: #55624f;
-  --c700: #434e3f;
-  --c800: #2c332a;
-  --c900: #1d221c;
-  --c950: #0d100c;
-}
-:root[data-palette="mocha"] {
-  --c50: #faf8f5;
-  --c100: #f4efe8;
-  --c200: #e7ddd0;
-  --c300: #d4c3ad;
-  --c400: #ad9475;
-  --c500: #85694c;
-  --c600: #6a523b;
-  --c700: #543f2e;
-  --c800: #362a20;
-  --c900: #241c16;
-  --c950: #120d0a;
-}
-
+/* One teal-tinted neutral ramp, a light and a dark theme, nothing else. */
 :root {
+  --c50: #f3f7f6;
+  --c100: #e8efed;
+  --c200: #d5e0dd;
+  --c300: #b7c8c4;
+  --c400: #87a09b;
+  --c500: #5f7a75;
+  --c600: #46605b;
+  --c700: #344a46;
+  --c800: #1c2e2b;
+  --c900: #0d1d1b;
+  --c950: #04110f;
+
   color-scheme: light;
   --bg: var(--c50);
   --bg-alt: var(--c100);
-  --surface: color-mix(in oklab, var(--c50) 35%, #fff);
+  --surface: #fbfdfc;
   --surface-2: var(--c100);
   --line: var(--c200);
   --line-strong: var(--c300);
@@ -98,52 +29,41 @@
   --subtle: color-mix(in oklab, var(--c600) 60%, var(--c500));
   --brand: var(--c900);
   --brand-hover: var(--c800);
+  --accent: #0f766e;
+  --accent-ink: #0f766e;
+  --accent-soft: #ccebe6;
   --brand-text: var(--accent-ink);
   --grad-mid: var(--accent);
   --on-brand: var(--c50);
   --brand-soft: color-mix(in srgb, var(--accent) 10%, transparent);
-  --accent: #ff5b14;
-  --accent-ink: #c2410c;
-  --dot: color-mix(in srgb, var(--c900) 16%, transparent);
-  --dot-strong: color-mix(in srgb, var(--c900) 28%, transparent);
-  --noise-opacity: 0.05;
-  --shadow: 0 1px 0 rgb(0 0 0 / 0.03), 0 12px 32px -16px rgb(0 0 0 / 0.18);
-  font-size: 87.5%; /* compact density by default */
+  --dot: color-mix(in srgb, var(--c900) 14%, transparent);
+  --dot-strong: color-mix(in srgb, var(--c900) 26%, transparent);
+  --noise-opacity: 0.04;
+  --shadow: 0 1px 0 rgb(0 0 0 / 0.03), 0 12px 32px -16px rgb(4 17 15 / 0.22);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: var(--c950);
   --bg-alt: color-mix(in oklab, var(--c950) 85%, var(--c900));
-  --surface: color-mix(in oklab, var(--c950) 55%, var(--c900));
+  --surface: color-mix(in oklab, var(--c950) 50%, var(--c900));
   --surface-2: var(--c900);
   --line: var(--c800);
   --line-strong: color-mix(in oklab, var(--c800) 70%, var(--c700));
-  --fg: var(--c100);
+  --fg: #e6f1ef;
   --muted: var(--c400);
   --subtle: color-mix(in oklab, var(--c400) 55%, var(--c500));
-  --brand: var(--c200);
-  --brand-hover: var(--c300);
-  --brand-text: var(--accent-ink);
-  --grad-mid: var(--accent);
+  --brand: #e6f1ef;
+  --brand-hover: var(--c200);
+  --accent: #2dd4bf;
+  --accent-ink: #5eead4;
+  --accent-soft: #0b3b36;
   --on-brand: var(--c900);
   --brand-soft: color-mix(in srgb, var(--accent) 12%, transparent);
-  --accent-ink: #ff8a4c;
-  --dot: color-mix(in srgb, var(--c100) 12%, transparent);
-  --dot-strong: color-mix(in srgb, var(--c100) 22%, transparent);
-  --noise-opacity: 0.07;
+  --dot: color-mix(in srgb, var(--c100) 10%, transparent);
+  --dot-strong: color-mix(in srgb, var(--c100) 20%, transparent);
+  --noise-opacity: 0.06;
   --shadow: 0 1px 0 rgb(255 255 255 / 0.02), 0 16px 40px -20px rgb(0 0 0 / 0.8);
-}
-
-:root[data-density="comfortable"] {
-  font-size: 100%;
-}
-
-@media (max-width: 640px) {
-  :root,
-  :root[data-density="comfortable"] {
-    font-size: 93.75%;
-  }
 }
 
 @theme inline {
@@ -161,6 +81,7 @@
   --color-on-brand: var(--on-brand);
   --color-brand-soft: var(--brand-soft);
   --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
   --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, monospace;
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
@@ -242,21 +163,20 @@ h1, h2, h3 {
     radial-gradient(30% 35% at 0% 20%, rgb(0 0 0 / 0.6), transparent 75%);
 }
 
-/* Sunset hero: dark sky burning down to an orange horizon that melts into the page.
-   Content inside always reads light-on-dark, whatever the page theme. */
-.hero-sunset {
-  --fg: #fff6ef;
-  --muted: rgb(255 240 228 / 0.82);
-  --subtle: rgb(255 240 228 / 0.62);
-  --line: rgb(255 240 228 / 0.14);
-  --line-strong: rgb(255 240 228 / 0.24);
-  --surface: rgb(255 246 239 / 0.06);
-  --surface-2: rgb(255 246 239 / 0.12);
-  --brand: #fff;
-  --brand-hover: #fff1e6;
-  --brand-text: #ffb184;
-  --on-brand: #1a0e08;
-  --dot-strong: rgb(255 240 228 / 0.18);
+/* Hero: deep-teal night sky. Content inside always reads light-on-dark. */
+.hero-dark {
+  --fg: #e9f5f3;
+  --muted: rgb(222 242 238 / 0.78);
+  --subtle: rgb(222 242 238 / 0.56);
+  --line: rgb(222 242 238 / 0.12);
+  --line-strong: rgb(222 242 238 / 0.22);
+  --surface: rgb(222 242 238 / 0.05);
+  --surface-2: rgb(222 242 238 / 0.1);
+  --brand: #e9f5f3;
+  --brand-hover: #ffffff;
+  --brand-text: #5eead4;
+  --on-brand: #04110f;
+  --dot-strong: rgb(222 242 238 / 0.16);
   color: var(--fg);
   isolation: isolate;
 }
@@ -266,40 +186,44 @@ h1, h2, h3 {
 .hero-sky::before {
   content: "";
   position: absolute;
-  inset: -4.5rem 0 -15rem;
+  inset: -4.5rem 0 -10rem;
   z-index: -1;
-  background: linear-gradient(
-    to bottom,
-    #140a05 0%,
-    #2a1309 28%,
-    #7a2306 52%,
-    #ff5b14 70%,
-    #ff7a2e 78%,
-    #ffc9a3 89%,
-    var(--page-bg) 100%
-  );
+  background:
+    radial-gradient(60% 45% at 78% 18%, rgb(45 212 191 / 0.22), transparent 70%),
+    radial-gradient(50% 40% at 10% 70%, rgb(20 184 166 / 0.14), transparent 70%),
+    linear-gradient(to bottom, #031110 0%, #052220 34%, #08332f 60%, #0b3d38 78%, var(--page-bg) 100%);
 }
-:root[data-theme="dark"] .hero-sky::before {
-  background: linear-gradient(
-    to bottom,
-    #140a05 0%,
-    #2a1309 28%,
-    #7a2306 52%,
-    #ff5b14 72%,
-    #b8380a 84%,
-    var(--page-bg) 100%
-  );
+.hero-sky::after {
+  content: "";
+  position: absolute;
+  inset: -4.5rem 0 -10rem;
+  z-index: -1;
+  background-image: radial-gradient(circle at 1px 1px, rgb(222 242 238 / 0.09) 1px, transparent 0);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 90%);
 }
-.hero-sunset .btn-ghost {
-  background: rgb(255 246 239 / 0.08);
-  border-color: rgb(255 240 228 / 0.22);
+.hero-dark .btn-ghost {
+  background: rgb(222 242 238 / 0.07);
+  border-color: rgb(222 242 238 / 0.18);
   backdrop-filter: blur(8px);
 }
-.hero-sunset .btn-ghost:hover {
-  background: rgb(255 246 239 / 0.16);
+.hero-dark .btn-ghost:hover {
+  background: rgb(222 242 238 / 0.14);
 }
-.hero-sunset .btn-primary {
+.hero-dark .btn-primary {
   box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.6);
+}
+
+@layer components {
+/* Glass tile used in the hero bento. */
+.tile {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(222 242 238 / 0.1);
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgb(222 242 238 / 0.07), rgb(222 242 238 / 0.03));
+  backdrop-filter: blur(10px);
+}
 }
 
 /* Portrait: cut-out photo (grain baked in) fading out toward the bottom. */
@@ -337,28 +261,8 @@ h1, h2, h3 {
 /* ---------- Primitives ---------- */
 /* Layered so Tailwind utilities (hidden, sm:inline-flex, h-8…) can override them. */
 @layer components {
-.container-x {
-  width: 100%;
-  max-width: 48rem;
-  margin-inline: auto;
-  padding-inline: 1rem;
-}
-@media (min-width: 768px) {
-  .container-x { padding-inline: 1.75rem; }
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--brand-text);
-}
-
 .text-gradient {
-  background: linear-gradient(100deg, #ffc9a3 0%, #ff7a2e 45%, #ff5b14 100%);
+  background: linear-gradient(100deg, #ccfbf1 0%, #5eead4 45%, #14b8a6 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -533,7 +437,7 @@ h1, h2, h3 {
   overflow: hidden;
 }
 @media (min-width: 768px) {
-  .tl-rail { left: calc(8rem + 0.4375rem); }
+  .tl-rail { left: calc(7rem + 0.4375rem); }
 }
 .tl-fill {
   position: absolute;
@@ -619,7 +523,7 @@ h1, h2, h3 {
 /* ---------- Layout primitives (shells, bento grids, feature rows) ---------- */
 .container-wide {
   width: 100%;
-  max-width: 62rem;
+  max-width: 70rem;
   margin-inline: auto;
   padding-inline: 1rem;
 }
@@ -627,70 +531,34 @@ h1, h2, h3 {
   .container-wide { padding-inline: 1.75rem; }
 }
 
-.badge-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  height: 2.125rem;
-  padding: 0 0.75rem 0 0.3rem;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  font-size: 0.875rem;
-  color: var(--fg);
-  transition: background-color 0.2s, border-color 0.2s;
-}
-.badge-pill:hover { background: var(--surface-2); }
-
+@layer components {
 /* Dark command-style block (copy email). */
 .cmd {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
   height: 3rem;
+  max-width: 100%;
   padding: 0 0.4rem 0 1rem;
   border-radius: 12px;
-  background: #1f120b;
-  border: 1px solid rgb(255 240 228 / 0.1);
-  color: #fff6ef;
+  background: #021a18;
+  border: 1px solid rgb(222 242 238 / 0.12);
+  color: #e9f5f3;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
-  box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.6);
 }
 .cmd-copy {
   display: grid;
+  flex: none;
   place-items: center;
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 8px;
-  background: rgb(255 246 239 / 0.08);
-  color: rgb(255 240 228 / 0.8);
+  background: rgb(222 242 238 / 0.08);
+  color: rgb(222 242 238 / 0.8);
   transition: background-color 0.2s, color 0.2s;
 }
-.cmd-copy:hover { background: rgb(255 246 239 / 0.16); color: #fff; }
-
-/* Device bezel around the hero showcase. */
-.device {
-  position: relative;
-  padding: 6px;
-  border-radius: 28px;
-  background: #fffaf5;
-  box-shadow:
-    0 0 0 1px rgb(26 14 8 / 0.06),
-    0 40px 80px -30px rgb(26 14 8 / 0.45);
-}
-:root[data-theme="dark"] .device {
-  background: #2a1a10;
-  box-shadow:
-    0 0 0 1px rgb(255 240 228 / 0.08),
-    0 40px 80px -30px rgb(0 0 0 / 0.8);
-}
-.device-screen {
-  overflow: hidden;
-  border-radius: 22px;
-  background: #15100d;
-  color: #fff6ef;
-}
+.cmd-copy:hover { background: rgb(222 242 238 / 0.16); color: #fff; }
 
 /* Rounded container whose children are split by 1px hairlines. */
 .bento {
@@ -711,86 +579,111 @@ h1, h2, h3 {
   background: var(--surface);
 }
 
-/* Split feature card: text on one side, a framed visual panel on the other. */
-.feature {
-  display: grid;
-  overflow: hidden;
-  padding: 6px;
-  border: 1px solid var(--line);
-  border-radius: 28px;
-  background: var(--surface);
-}
-.panel {
+/* Project card: framed media on a teal panel, then text. */
+.pcard {
   position: relative;
-  display: grid;
-  place-items: center;
-  min-height: 18rem;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
-  border-radius: 22px;
-  isolation: isolate;
-  --cross: rgb(255 255 255 / 0.75);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  transition: border-color 0.25s, transform 0.4s var(--ease-out-quint), box-shadow 0.4s var(--ease-out-quint);
 }
-/* Thin guide lines that cross near the corners. */
-.panel::before {
+.pcard:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow);
+}
+.pmedia {
+  position: relative;
+  overflow: hidden;
+  margin: 6px 6px 0;
+  border-radius: 19px;
+  isolation: isolate;
+  background:
+    radial-gradient(80% 90% at 85% 0%, rgb(45 212 191 / 0.28), transparent 60%),
+    linear-gradient(160deg, #0b3d38 0%, #052220 70%, #031110 100%);
+}
+.pmedia::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  pointer-events: none;
+  background-image: radial-gradient(circle at 1px 1px, rgb(222 242 238 / 0.1) 1px, transparent 0);
+  background-size: 16px 16px;
+  mask-image: linear-gradient(to bottom, #000, transparent 85%);
+}
+.pmedia-light {
   background:
-    linear-gradient(var(--cross), var(--cross)) 0 18px / 100% 1px no-repeat,
-    linear-gradient(var(--cross), var(--cross)) 0 calc(100% - 18px) / 100% 1px no-repeat,
-    linear-gradient(var(--cross), var(--cross)) 18px 0 / 1px 100% no-repeat,
-    linear-gradient(var(--cross), var(--cross)) calc(100% - 18px) 0 / 1px 100% no-repeat;
+    radial-gradient(80% 90% at 85% 0%, rgb(45 212 191 / 0.25), transparent 60%),
+    linear-gradient(160deg, #dff3ef 0%, #eef7f5 70%, var(--surface) 100%);
 }
-.panel-peach {
-  background: linear-gradient(180deg, #ffd1ae 0%, #ffe6d3 55%, #fff3e8 100%);
+.pmedia-light::before {
+  background-image: radial-gradient(circle at 1px 1px, rgb(13 29 27 / 0.1) 1px, transparent 0);
 }
-:root[data-theme="dark"] .panel-peach {
-  --cross: rgb(255 200 160 / 0.14);
-  background: linear-gradient(180deg, #4a200c 0%, #2a1309 60%, #1c0d06 100%);
+:root[data-theme="dark"] .pmedia-light {
+  background:
+    radial-gradient(80% 90% at 85% 0%, rgb(45 212 191 / 0.18), transparent 60%),
+    linear-gradient(160deg, #0d2523 0%, #091a18 100%);
 }
-.panel-ember {
-  --cross: rgb(255 200 160 / 0.16);
-  background: radial-gradient(90% 70% at 50% 118%, #ff6a1f 0%, #b8380a 24%, #4a1a07 55%, #1c0d06 88%);
+:root[data-theme="dark"] .pmedia-light::before {
+  background-image: radial-gradient(circle at 1px 1px, rgb(222 242 238 / 0.08) 1px, transparent 0);
 }
 
-/* Small app-window card shown inside panels. */
+/* Browser/app window frame used inside media panels. */
 .window {
-  width: min(100%, 23rem);
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--surface);
   color: var(--fg);
-  box-shadow: 0 24px 48px -24px rgb(26 14 8 / 0.45);
+  box-shadow: 0 24px 48px -24px rgb(4 17 15 / 0.55);
+}
+.window-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.6875rem;
+  color: var(--subtle);
+}
+.window-bar i {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--line-strong);
 }
 
-/* Closing call to action: a soft orange sun rising from the bottom. */
-.cta-sun {
+.lang-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+}
+.lang-dot[data-lang="TypeScript"] { background: #3178c6; }
+.lang-dot[data-lang="JavaScript"] { background: #e8c547; }
+
+/* Closing call to action: a dark teal panel with a glow. */
+.cta-panel {
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  border-radius: 32px;
+  color: #e9f5f3;
+  background:
+    radial-gradient(70% 90% at 50% 120%, rgb(45 212 191 / 0.45), transparent 65%),
+    radial-gradient(40% 50% at 90% 0%, rgb(20 184 166 / 0.2), transparent 70%),
+    linear-gradient(180deg, #031110, #062a27);
 }
-.cta-sun::before {
+.cta-panel::before {
   content: "";
   position: absolute;
-  left: 50%;
-  bottom: -55%;
+  inset: 0;
   z-index: -1;
-  width: max(115%, 56rem);
-  aspect-ratio: 1.5;
-  translate: -50% 0;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, #e8590c 0%, #ff6a1f 55%, rgb(255 122 46 / 0.55) 75%, transparent 100%);
-  filter: blur(24px);
+  background-image: radial-gradient(circle at 1px 1px, rgb(222 242 238 / 0.08) 1px, transparent 0);
+  background-size: 20px 20px;
+  mask-image: radial-gradient(70% 70% at 50% 40%, #000, transparent);
 }
-
-.project-cover {
-  background:
-    radial-gradient(circle at 1px 1px, var(--line-strong) 1px, transparent 0) 0 0 / 14px 14px,
-    radial-gradient(60% 80% at 50% 0%, var(--brand-soft), transparent 70%),
-    var(--surface-2);
 }
 
 .interest-icon {

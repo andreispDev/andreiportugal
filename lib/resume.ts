@@ -151,6 +151,102 @@ export const clientProjects: Project[] = [
   },
 ];
 
+// Public repositories on GitHub, picked for what a visitor can open and try.
+export type Repo = {
+  id: string;
+  name: string;
+  repo: string; // owner/name on GitHub
+  kind: string;
+  blurb: string;
+  points: string[];
+  tech: string[];
+  language: "TypeScript" | "JavaScript";
+  live?: string;
+  status?: string;
+};
+
+export const repos: Repo[] = [
+  {
+    id: "casacrumb",
+    name: "Casa Crumb",
+    repo: "andreispDev/casacrumb",
+    kind: "E-commerce · live",
+    blurb:
+      "Online cookie shop for a small-batch bakery in Lipa City that delivers across Batangas, with an admin panel that runs the whole business.",
+    points: [
+      "Checkout with delivery zones, a 6-cookie minimum, a baking schedule, discount codes, and GCash or cash on delivery",
+      "Admin panel: order workflow, a kitchen view of what to bake each day, products, reviews and a journal editor",
+      "Analytics for revenue, visits, funnel, devices and top cookies",
+    ],
+    tech: ["React 19", "Vite", "Tailwind v4", "Supabase"],
+    language: "JavaScript",
+    live: "https://casacrumb.vercel.app",
+  },
+  {
+    id: "kahel",
+    name: "Kahel",
+    repo: "andreispDev/kahel",
+    kind: "Android app · offline",
+    blurb:
+      "Budget planner, buy lists and notebook in one app. No account and no server: everything stays on the phone.",
+    points: [
+      "Buy lists with a budget that tracks totals, remaining money and over-budget warnings",
+      "Monthly budget planner and a year plan that fills all 12 months from one template",
+      "Notes with photos, plus tools like a split-bill and discount calculator",
+    ],
+    tech: ["React Native", "Expo", "TypeScript", "AsyncStorage"],
+    language: "TypeScript",
+  },
+  {
+    id: "store",
+    name: "Store Management System",
+    repo: "andreispDev/store-management-system",
+    kind: "Monorepo · in progress",
+    blurb:
+      "Admin web plus an offline-first POS for a business with many branches. The till keeps selling with no internet and syncs when it's back.",
+    points: [
+      "Admin web for products, stock, staff, devices and reports",
+      "POS app for Android and iPhone that syncs through PowerSync",
+      "Shared business maths with database tests for access rules and triggers",
+    ],
+    tech: ["React", "React Native", "Supabase", "PowerSync", "pnpm"],
+    language: "TypeScript",
+    status: "Foundation milestone",
+  },
+  {
+    id: "mintflow",
+    name: "MintFlow",
+    repo: "andreispDev/MintFlow",
+    kind: "Admin dashboard · live",
+    blurb: "Team dashboard with sign-in, role-based access for admins, managers and employees, and project and task management.",
+    points: [],
+    tech: ["React", "Supabase", "Tailwind CSS"],
+    language: "JavaScript",
+    live: "https://mint-flow-peach.vercel.app/",
+  },
+  {
+    id: "brainbox",
+    name: "BrainBox Reviewer",
+    repo: "andreispDev/Brainbox-Reviewer",
+    kind: "Study tool · live",
+    blurb: "Keeps Civil Service Exam review topics, notes and tutorial videos in one searchable, filterable place.",
+    points: [],
+    tech: ["React", "Vite", "Supabase"],
+    language: "JavaScript",
+    live: "https://brainbox-reviewer.vercel.app",
+  },
+  {
+    id: "monorepo",
+    name: "Full-Stack Monorepo Starter",
+    repo: "andreispDev/Full-Stack-Monorepo-Starter",
+    kind: "Starter kit",
+    blurb: "Astro marketing site, React dashboard and Express API sharing validators and utilities through npm workspaces.",
+    points: [],
+    tech: ["Astro", "React", "Express", "MySQL"],
+    language: "TypeScript",
+  },
+];
+
 export type TimelineEntry = {
   id: string;
   when: string;
@@ -330,7 +426,9 @@ export function resumeContext(): string {
     "",
     "CLIENT PROJECTS (freelance):",
     ...clientProjects.map((p) => `- ${p.title}: ${p.blurb}`),
-    "He has not publicly shipped/launched products; his work is internal systems and client projects.",
+    "",
+    "PUBLIC GITHUB PROJECTS (github.com/andreispDev):",
+    ...repos.map((r) => `- ${r.name} (${r.kind})${r.live ? ` — live at ${r.live}` : ""}: ${r.blurb} Tech: ${r.tech.join(", ")}.`),
     "",
     "TECHNICAL SKILLS:",
     "Languages: TypeScript, JavaScript, SQL, HTML, CSS",
