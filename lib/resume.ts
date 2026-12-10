@@ -163,9 +163,28 @@ export type Repo = {
   language: "TypeScript" | "JavaScript";
   live?: string;
   status?: string;
+  /** Shown first, as a wide card. */
+  featured?: boolean;
 };
 
 export const repos: Repo[] = [
+  {
+    id: "kahel",
+    name: "Kahel",
+    repo: "andreispDev/kahel",
+    kind: "Android app · offline",
+    blurb:
+      "Budget planner, priced grocery lists and notes for Android, in two taps and without signal. No account and no server: everything stays on the phone.",
+    points: [
+      "Buy lists with a budget that tracks totals, remaining money and over-budget warnings",
+      "Monthly budget planner and a year plan that fills all 12 months from one template",
+      "Notes with photos, plus tools like a split-bill and discount calculator",
+    ],
+    tech: ["React Native", "Expo", "TypeScript", "AsyncStorage"],
+    language: "TypeScript",
+    live: "https://kahel-app-five.vercel.app",
+    featured: true,
+  },
   {
     id: "casacrumb",
     name: "Casa Crumb",
@@ -181,21 +200,6 @@ export const repos: Repo[] = [
     tech: ["React 19", "Vite", "Tailwind v4", "Supabase"],
     language: "JavaScript",
     live: "https://casacrumb.vercel.app",
-  },
-  {
-    id: "kahel",
-    name: "Kahel",
-    repo: "andreispDev/kahel",
-    kind: "Android app · offline",
-    blurb:
-      "Budget planner, buy lists and notebook in one app. No account and no server: everything stays on the phone.",
-    points: [
-      "Buy lists with a budget that tracks totals, remaining money and over-budget warnings",
-      "Monthly budget planner and a year plan that fills all 12 months from one template",
-      "Notes with photos, plus tools like a split-bill and discount calculator",
-    ],
-    tech: ["React Native", "Expo", "TypeScript", "AsyncStorage"],
-    language: "TypeScript",
   },
   {
     id: "store",

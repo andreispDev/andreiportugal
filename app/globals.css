@@ -469,11 +469,14 @@ body {
 }
 
 /* ---------- Project thumbnails ---------- */
-.thumb {
-  position: relative;
-  overflow: hidden;
-  border-bottom: 1px solid var(--line);
-  background: var(--surface-2);
+@layer components {
+  .thumb {
+    position: relative;
+    overflow: hidden;
+    border: 0 solid var(--line);
+    border-bottom-width: 1px;
+    background: var(--surface-2);
+  }
 }
 .thumb img {
   transition: scale 0.6s var(--ease-out-quint);

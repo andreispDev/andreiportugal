@@ -9,7 +9,7 @@ const d = (n: number) => ({ "--d": n }) as React.CSSProperties;
 const FACTS = [
   { value: `${profile.yearsExperience}+`, label: "years building production systems" },
   { value: "6", label: "featured projects on GitHub" },
-  { value: "3", label: "apps live on the web" },
+  { value: "4", label: "apps live on the web" },
 ];
 
 export function Hero() {
