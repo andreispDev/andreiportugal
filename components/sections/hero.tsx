@@ -32,8 +32,8 @@ export function Hero() {
       </h1>
 
       <p className="hero-in mx-auto mt-6 max-w-lg text-[1.0625rem] leading-relaxed text-muted text-pretty" style={d(2)}>
-        <span className="mark">Full-stack developer.</span> I build internal systems at work and ship my own apps on GitHub, from
-        an online bakery to an offline-first point of sale.
+        <span className="mark">Full-stack developer.</span> I build web and mobile apps end to end, from clean,
+        responsive interfaces to the APIs and databases behind them.
       </p>
 
       <div className="hero-in mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row" style={d(3)}>
