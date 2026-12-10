@@ -1,5 +1,4 @@
 import { BrandIcon, Icon } from "@/components/icon";
-import { ProjectArt } from "@/components/project-art";
 import { Section } from "@/components/section-head";
 import { TechChip } from "@/components/tech-chip";
 import { profile, repos } from "@/lib/resume";
@@ -28,7 +27,6 @@ export function Repos() {
       <ul className="grid-lines sm:grid-cols-2" data-reveal>
         {repos.map((r) => (
           <li key={r.id} className="group flex flex-col">
-            <ProjectArt id={r.id} />
             <div className="flex flex-1 flex-col p-6">
               <div className="flex items-center justify-between gap-3">
                 <h3 className="text-lg font-semibold tracking-[-0.025em]">

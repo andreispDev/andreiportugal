@@ -18,7 +18,7 @@ export function CopyEmail({ email, icons }: { email: string; icons: { copy: Reac
 
   return (
     <div className="cmd">
-      <span aria-hidden="true" className="text-[#ff8a4c]">
+      <span aria-hidden="true" className="text-brand-text">
         $
       </span>
       <a href={`mailto:${email}`} className="truncate hover:underline hover:underline-offset-4">
