@@ -1,6 +1,7 @@
+import Image from "next/image";
 import { CopyEmail } from "@/components/copy-email";
 import { Icon } from "@/components/icon";
-import { HeroCode } from "@/components/hero-code";
+import portrait from "@/assets/portrait.webp";
 import { profile } from "@/lib/resume";
 
 const d = (n: number) => ({ "--d": n }) as React.CSSProperties;
@@ -14,9 +15,12 @@ const FACTS = [
 export function Hero() {
   return (
     <section id="top" className="container-x relative isolate pb-16 pt-16 text-center md:pb-20 md:pt-24">
-      <HeroCode />
-      <a href="#contact" className="hero-in kicker gap-2 hover:text-fg">
-        <span className="dot" /> Open to full-stack &amp; frontend roles
+      <div className="hero-glow" aria-hidden="true" />
+      <div className="hero-in avatar mx-auto mb-7">
+        <Image src={portrait} alt="Ronald Andrei Portugal" sizes="6rem" preload className="size-full object-cover object-top" />
+      </div>
+      <a href="#contact" className="hero-in kicker gap-2 hover:text-fg" style={d(0.5)}>
+        <span className="dot dot-pop" /> Open to full-stack &amp; frontend roles
         <Icon name="arrow-right-linear" className="size-3.5" />
       </a>
 
@@ -28,7 +32,7 @@ export function Hero() {
       </h1>
 
       <p className="hero-in mx-auto mt-6 max-w-lg text-[1.0625rem] leading-relaxed text-muted text-pretty" style={d(2)}>
-        Full-stack developer. I build internal systems at work and ship my own apps on GitHub, from
+        <span className="mark">Full-stack developer.</span> I build internal systems at work and ship my own apps on GitHub, from
         an online bakery to an offline-first point of sale.
       </p>
 

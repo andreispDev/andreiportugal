@@ -17,13 +17,13 @@ function Footer() {
   return (
     <footer>
       <section id="contact" aria-labelledby="contact-title" className="container-x py-20 text-center md:py-24">
-        <div className="card px-6 py-14 md:py-16" data-reveal>
+        <div className="card contact-card px-6 py-14 md:py-16" data-reveal>
           <span className="kicker">Contact</span>
           <h2
             id="contact-title"
             className="mx-auto mt-5 max-w-md text-[2rem] font-semibold leading-[1.05] tracking-[-0.04em] text-balance md:text-[2.75rem]"
           >
-            Have a system to build? Let&apos;s talk.
+            Have a system to build? <span className="mark">Let&apos;s talk.</span>
           </h2>
           <p className="mx-auto mt-3 max-w-sm leading-relaxed text-muted">
             Open to full-stack and frontend roles. The quickest way to reach me is email.

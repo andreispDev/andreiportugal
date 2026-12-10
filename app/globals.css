@@ -22,7 +22,10 @@
   --brand-text: var(--accent);
   --brand-soft: var(--accent-soft);
   --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -12px rgb(0 0 0 / 0.12);
-  --code-opacity: 0.55;
+  --pop: #d4f53c;
+  --on-pop: #141413;
+  --glow: rgb(15 118 110 / 0.13);
+  --glow-soft: #e3f1ee;
 }
 
 :root[data-theme="dark"] {
@@ -41,7 +44,10 @@
   --accent: #5eead4;
   --accent-soft: #10211f;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -12px rgb(0 0 0 / 0.7);
-  --code-opacity: 0.5;
+  --pop: #d4f53c;
+  --on-pop: #0b0b0a;
+  --glow: rgb(94 234 212 / 0.1);
+  --glow-soft: #0f1d1b;
 }
 
 @theme inline {
@@ -418,51 +424,48 @@ body {
   50% { opacity: 1; transform: translateY(-2px); }
 }
 
-/* ---------- Hero background code ---------- */
-.hero-code {
+/* ---------- Hero, contact and the pop colour ---------- */
+/* A soft teal wash behind the hero, wider than the content column. */
+.hero-glow {
   position: absolute;
   z-index: -1;
-  top: -4rem;
+  top: -6rem;
   bottom: 0;
   left: 50%;
-  width: min(100vw, 76rem);
+  width: min(100vw, 80rem);
   translate: -50% 0;
-  display: flex;
-  justify-content: space-between;
-  gap: 2rem;
-  padding-inline: 1.5rem;
-  overflow: hidden;
   pointer-events: none;
-  user-select: none;
-  text-align: left;
-  color: var(--subtle);
-  opacity: var(--code-opacity);
-  filter: blur(1.6px);
-  /* Fade out toward the centre (where the name sits) and toward every edge. */
-  mask-image:
-    radial-gradient(ellipse 34% 46% at 50% 42%, transparent 35%, #000 100%),
-    linear-gradient(to bottom, transparent, #000 18%, #000 60%, transparent);
-  mask-composite: intersect;
+  background: radial-gradient(ellipse 50% 60% at 50% 0%, var(--glow), transparent 70%);
 }
-.hero-code pre {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.7;
-  white-space: pre;
+
+.contact-card {
+  background: linear-gradient(180deg, var(--surface) 30%, var(--glow-soft));
 }
-.hero-code pre:last-child {
-  padding-top: 6rem;
+
+.avatar {
+  position: relative;
+  width: 6rem;
+  height: 6rem;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--pop);
+  box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--line);
 }
-@media (max-width: 767px) {
-  .hero-code pre:last-child {
-    display: none;
-  }
-  .hero-code {
-    justify-content: center;
-    opacity: calc(var(--code-opacity) * 0.6);
-    mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 45%, transparent 85%);
-  }
+
+/* Highlighter stroke in the pop colour behind a few key words. */
+.mark {
+  padding-inline: 0.15em;
+  margin-inline: -0.05em;
+  border-radius: 0.2em;
+  color: var(--on-pop);
+  background: var(--pop);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.dot.dot-pop {
+  background: var(--pop);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--pop) 35%, transparent);
 }
 
 /* ---------- Brand logos ---------- */
