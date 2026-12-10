@@ -18,78 +18,124 @@ const NO_SHOT: Record<string, { icon: SolarIconName; note: string }> = {
 
 const LANG = { TypeScript: "#3178c6", JavaScript: "#d4b830" } as const;
 
-// Featured first, then the rest. A wide card puts its screenshot beside the text;
-// the last card goes wide too when the grid would otherwise leave a hole.
-const ordered = [...repos.filter((r) => r.featured), ...repos.filter((r) => !r.featured)];
-const rest = ordered.filter((r) => !r.featured).length;
+const featured = repos.filter((r) => r.featured);
+const others = repos.filter((r) => !r.featured);
 
-function Card({ r, wide }: { r: Repo; wide: boolean }) {
+function Meta({ r }: { r: Repo }) {
   return (
-    <li className={`group flex flex-col ${wide ? "sm:col-span-2 sm:grid sm:grid-cols-[1.1fr_1fr]" : ""}`}>
-      <Thumb
-        alt={`${r.name} home page`}
-        light={SHOTS[r.id]}
-        icon={NO_SHOT[r.id]?.icon ?? "code-square-bold-duotone"}
-        note={NO_SHOT[r.id]?.note ?? "See the code on GitHub"}
-        containOn={r.id === "kahel" ? "#120d0a" : undefined}
-        className={
-          wide
-            ? "aspect-[16/9] sm:aspect-auto sm:h-full sm:min-h-[18rem] sm:border-b-0 sm:border-r"
-            : "aspect-[16/10]"
-        }
-      />
-      <div className="flex flex-1 flex-col p-6">
-        {r.featured && (
-          <span className="mark mb-3 w-fit rounded-md px-2 py-0.5 text-xs font-medium">Featured</span>
-        )}
+    <p className="mt-1 flex items-center gap-2 text-xs text-subtle">
+      <span className="size-2 rounded-full" style={{ background: LANG[r.language] }} aria-hidden="true" />
+      {r.language} · {r.kind.replace(" · live", "")}
+    </p>
+  );
+}
+
+function Links({ r, primary = false }: { r: Repo; primary?: boolean }) {
+  return (
+    <div className="flex items-center gap-4 text-sm font-medium">
+      {r.live && (
+        <a
+          href={r.live}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={primary ? "btn btn-primary h-9 px-4" : "flex items-center gap-1 hover:text-brand-text"}
+        >
+          Visit site <Icon name="arrow-right-up-linear" className="size-3.5" />
+        </a>
+      )}
+      <a
+        href={`https://github.com/${r.repo}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex items-center gap-1 text-muted hover:text-fg"
+        aria-label={`${r.name} source code on GitHub`}
+      >
+        Code <Icon name="arrow-right-up-linear" className="size-3.5" />
+      </a>
+    </div>
+  );
+}
+
+function Tech({ r }: { r: Repo }) {
+  return (
+    <ul className="flex flex-wrap gap-1.5" aria-label="Technologies">
+      {r.tech.map((t) => (
+        <TechChip key={t} name={t} />
+      ))}
+    </ul>
+  );
+}
+
+const thumb = (r: Repo, className: string) => (
+  <Thumb
+    alt={`${r.name} home page`}
+    light={SHOTS[r.id]}
+    icon={NO_SHOT[r.id]?.icon ?? "code-square-bold-duotone"}
+    note={NO_SHOT[r.id]?.note ?? "See the code on GitHub"}
+    containOn={r.id === "kahel" ? "#120d0a" : undefined}
+    className={className}
+  />
+);
+
+// The featured project: a large screenshot, then its story and highlights side by side.
+function Showcase({ r }: { r: Repo }) {
+  return (
+    <article className="card group overflow-hidden" data-reveal>
+      {thumb(r, "aspect-[16/9]")}
+      <div className="grid gap-6 p-6 md:grid-cols-[1.1fr_1fr] md:gap-10 md:p-8">
+        <div>
+          <span className="mark w-fit text-xs font-medium">Featured</span>
+          <div className="mt-3 flex items-center gap-3">
+            <h3 className="text-2xl font-semibold tracking-[-0.03em]">{r.name}</h3>
+            {r.live && (
+              <span className="flex items-center gap-1.5 text-xs text-muted">
+                <span className="dot" /> Live
+              </span>
+            )}
+          </div>
+          <Meta r={r} />
+          <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted">{r.blurb}</p>
+          <div className="mt-5">
+            <Tech r={r} />
+          </div>
+          <div className="mt-6">
+            <Links r={r} primary />
+          </div>
+        </div>
+        <ul className="space-y-3 border-line md:border-l md:pl-10">
+          {r.points.map((pt) => (
+            <li key={pt} className="flex gap-2.5 text-sm leading-relaxed text-muted">
+              <Icon name="check-read-linear" className="mt-0.5 size-4 flex-none text-brand-text" />
+              {pt}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </article>
+  );
+}
+
+// Every other project: one row each, screenshot beside the details.
+function Row({ r }: { r: Repo }) {
+  return (
+    <li className="group grid sm:grid-cols-[15rem_1fr]">
+      <div className="p-4 pb-0 sm:py-5 sm:pl-5 sm:pr-0">
+        {thumb(r, "aspect-[16/10] rounded-lg border")}
+      </div>
+      <div className="flex flex-col p-5 sm:p-6">
         <div className="flex items-center justify-between gap-3">
-          <h3 className={`font-semibold tracking-[-0.025em] ${r.featured ? "text-2xl" : "text-lg"}`}>{r.name}</h3>
+          <h3 className="text-lg font-semibold tracking-[-0.025em]">{r.name}</h3>
           {r.live && (
             <span className="flex flex-none items-center gap-1.5 text-xs text-muted">
               <span className="dot" /> Live
             </span>
           )}
         </div>
-        <p className="mt-1 flex items-center gap-2 text-xs text-subtle">
-          <span className="size-2 rounded-full" style={{ background: LANG[r.language] }} aria-hidden="true" />
-          {r.language} · {r.kind.replace(" · live", "")}
-        </p>
-        <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted">{r.blurb}</p>
-        {r.featured && r.points.length > 0 && (
-          <ul className="mt-4 space-y-2">
-            {r.points.map((pt) => (
-              <li key={pt} className="flex gap-2 text-sm leading-relaxed text-muted">
-                <Icon name="check-read-linear" className="mt-0.5 size-4 flex-none text-brand-text" />
-                {pt}
-              </li>
-            ))}
-          </ul>
-        )}
-        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies">
-          {r.tech.map((t) => (
-            <TechChip key={t} name={t} />
-          ))}
-        </ul>
-        <div className="mt-auto flex items-center gap-4 pt-6 text-sm font-medium">
-          {r.live && (
-            <a
-              href={r.live}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={r.featured ? "btn btn-primary h-9 px-4" : "flex items-center gap-1 hover:text-brand-text"}
-            >
-              Visit site <Icon name="arrow-right-up-linear" className="size-3.5" />
-            </a>
-          )}
-          <a
-            href={`https://github.com/${r.repo}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1 text-muted hover:text-fg"
-            aria-label={`${r.name} source code on GitHub`}
-          >
-            Code <Icon name="arrow-right-up-linear" className="size-3.5" />
-          </a>
+        <Meta r={r} />
+        <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-muted">{r.blurb}</p>
+        <div className="mt-auto flex flex-wrap items-end justify-between gap-x-6 gap-y-4 pt-4">
+          <Tech r={r} />
+          <Links r={r} />
         </div>
       </div>
     </li>
@@ -109,11 +155,16 @@ export function Repos() {
         </a>
       }
     >
-      <ul className="grid-lines sm:grid-cols-2" data-reveal>
-        {ordered.map((r, i) => (
-          <Card key={r.id} r={r} wide={!!r.featured || (rest % 2 === 1 && i === ordered.length - 1)} />
+      <div className="space-y-4">
+        {featured.map((r) => (
+          <Showcase key={r.id} r={r} />
         ))}
-      </ul>
+        <ul className="grid-lines" data-reveal>
+          {others.map((r) => (
+            <Row key={r.id} r={r} />
+          ))}
+        </ul>
+      </div>
     </Section>
   );
 }
