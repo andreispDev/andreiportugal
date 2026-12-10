@@ -260,30 +260,33 @@ h1, h2, h3 {
   color: var(--fg);
   isolation: isolate;
 }
-.hero-sunset::before {
+.hero-sky {
+  position: relative;
+}
+.hero-sky::before {
   content: "";
   position: absolute;
-  inset: -4.5rem 0 0;
+  inset: -4.5rem 0 -15rem;
   z-index: -1;
   background: linear-gradient(
     to bottom,
     #140a05 0%,
-    #2a1309 30%,
-    #7a2306 62%,
-    #ff5b14 80%,
-    #ff7a2e 87%,
-    #ffc9a3 95%,
+    #2a1309 28%,
+    #7a2306 52%,
+    #ff5b14 70%,
+    #ff7a2e 78%,
+    #ffc9a3 89%,
     var(--page-bg) 100%
   );
 }
-:root[data-theme="dark"] .hero-sunset::before {
+:root[data-theme="dark"] .hero-sky::before {
   background: linear-gradient(
     to bottom,
     #140a05 0%,
-    #2a1309 30%,
-    #7a2306 62%,
-    #ff5b14 82%,
-    #b8380a 91%,
+    #2a1309 28%,
+    #7a2306 52%,
+    #ff5b14 72%,
+    #b8380a 84%,
     var(--page-bg) 100%
   );
 }
@@ -613,17 +616,176 @@ h1, h2, h3 {
   transition-delay: calc(var(--w, 0) * 10ms);
 }
 
-/* ---------- Projects carousel ---------- */
-.carousel-track {
-  scrollbar-width: none;
+/* ---------- Layout primitives (shells, bento grids, feature rows) ---------- */
+.container-wide {
+  width: 100%;
+  max-width: 62rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
 }
-.carousel-track::-webkit-scrollbar {
-  display: none;
+@media (min-width: 768px) {
+  .container-wide { padding-inline: 1.75rem; }
 }
-/* Black and white to match the stone theme. */
-.project-media img {
-  filter: grayscale(1) contrast(1.05);
+
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.125rem;
+  padding: 0 0.75rem 0 0.3rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  font-size: 0.875rem;
+  color: var(--fg);
+  transition: background-color 0.2s, border-color 0.2s;
 }
+.badge-pill:hover { background: var(--surface-2); }
+
+/* Dark command-style block (copy email). */
+.cmd {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 3rem;
+  padding: 0 0.4rem 0 1rem;
+  border-radius: 12px;
+  background: #1f120b;
+  border: 1px solid rgb(255 240 228 / 0.1);
+  color: #fff6ef;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.6);
+}
+.cmd-copy {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 8px;
+  background: rgb(255 246 239 / 0.08);
+  color: rgb(255 240 228 / 0.8);
+  transition: background-color 0.2s, color 0.2s;
+}
+.cmd-copy:hover { background: rgb(255 246 239 / 0.16); color: #fff; }
+
+/* Device bezel around the hero showcase. */
+.device {
+  position: relative;
+  padding: 6px;
+  border-radius: 28px;
+  background: #fffaf5;
+  box-shadow:
+    0 0 0 1px rgb(26 14 8 / 0.06),
+    0 40px 80px -30px rgb(26 14 8 / 0.45);
+}
+:root[data-theme="dark"] .device {
+  background: #2a1a10;
+  box-shadow:
+    0 0 0 1px rgb(255 240 228 / 0.08),
+    0 40px 80px -30px rgb(0 0 0 / 0.8);
+}
+.device-screen {
+  overflow: hidden;
+  border-radius: 22px;
+  background: #15100d;
+  color: #fff6ef;
+}
+
+/* Rounded container whose children are split by 1px hairlines. */
+.bento {
+  display: grid;
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--line);
+}
+.bento > * {
+  background: var(--surface);
+}
+.shell {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+}
+
+/* Split feature card: text on one side, a framed visual panel on the other. */
+.feature {
+  display: grid;
+  overflow: hidden;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--surface);
+}
+.panel {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 18rem;
+  overflow: hidden;
+  border-radius: 22px;
+  isolation: isolate;
+  --cross: rgb(255 255 255 / 0.75);
+}
+/* Thin guide lines that cross near the corners. */
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--cross), var(--cross)) 0 18px / 100% 1px no-repeat,
+    linear-gradient(var(--cross), var(--cross)) 0 calc(100% - 18px) / 100% 1px no-repeat,
+    linear-gradient(var(--cross), var(--cross)) 18px 0 / 1px 100% no-repeat,
+    linear-gradient(var(--cross), var(--cross)) calc(100% - 18px) 0 / 1px 100% no-repeat;
+}
+.panel-peach {
+  background: linear-gradient(180deg, #ffd1ae 0%, #ffe6d3 55%, #fff3e8 100%);
+}
+:root[data-theme="dark"] .panel-peach {
+  --cross: rgb(255 200 160 / 0.14);
+  background: linear-gradient(180deg, #4a200c 0%, #2a1309 60%, #1c0d06 100%);
+}
+.panel-ember {
+  --cross: rgb(255 200 160 / 0.16);
+  background: radial-gradient(90% 70% at 50% 118%, #ff6a1f 0%, #b8380a 24%, #4a1a07 55%, #1c0d06 88%);
+}
+
+/* Small app-window card shown inside panels. */
+.window {
+  width: min(100%, 23rem);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow: 0 24px 48px -24px rgb(26 14 8 / 0.45);
+}
+
+/* Closing call to action: a soft orange sun rising from the bottom. */
+.cta-sun {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.cta-sun::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -55%;
+  z-index: -1;
+  width: max(115%, 56rem);
+  aspect-ratio: 1.5;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #e8590c 0%, #ff6a1f 55%, rgb(255 122 46 / 0.55) 75%, transparent 100%);
+  filter: blur(24px);
+}
+
 .project-cover {
   background:
     radial-gradient(circle at 1px 1px, var(--line-strong) 1px, transparent 0) 0 0 / 14px 14px,

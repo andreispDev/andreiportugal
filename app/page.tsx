@@ -14,39 +14,43 @@ import { profile } from "@/lib/resume";
 
 function Footer() {
   return (
-    <footer id="contact" className="border-t border-line">
-      <div className="container-x py-16 md:py-20">
-        <div className="card overflow-hidden p-8 md:p-12" data-reveal>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_120%_at_100%_0%,color-mix(in_srgb,var(--brand-text)_14%,transparent),transparent_60%)]"
-          />
-          <div className="flex flex-wrap items-end justify-between gap-8">
-            <div className="max-w-xl">
-              <h2 className="text-3xl font-semibold tracking-[-0.04em] md:text-[2.5rem] md:leading-[1.1]">
-                Have a system to build?
-              </h2>
-              <p className="mt-3 text-muted">Open to full-stack and frontend roles. The quickest way to reach me is email.</p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <a href={`mailto:${profile.email}`} className="btn btn-primary">
-                <Icon name="letter-bold-duotone" /> {profile.email}
-              </a>
-              <a href={profile.resumePdf} download className="btn btn-ghost">
-                <Icon name="download-minimalistic-bold" /> Resume
-              </a>
-              <a href={profile.github} className="btn btn-ghost" target="_blank" rel="noopener noreferrer">
-                GitHub <Icon name="arrow-right-up-linear" className="size-3.5" />
-              </a>
-              <a href={profile.linkedin} className="btn btn-ghost" target="_blank" rel="noopener noreferrer">
-                LinkedIn <Icon name="arrow-right-up-linear" className="size-3.5" />
-              </a>
-            </div>
+    <footer id="contact">
+      <div className="cta-sun pb-24 pt-28 md:pb-32 md:pt-36">
+        <div className="container-wide text-center" data-reveal>
+          <h2 className="text-[3rem] font-semibold leading-[0.95] tracking-[-0.055em] text-[#1a0e08] sm:text-[4.5rem] md:text-[5.5rem]">
+            Have a system to build?
+            <span className="mt-1 block text-[#fff6ef]">Let&apos;s talk.</span>
+          </h2>
+          <p className="mx-auto mt-6 max-w-md text-[1.0625rem] text-[#2a1309]">
+            Open to full-stack and frontend roles. The quickest way to reach me is email.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <a href={`mailto:${profile.email}`} className="btn h-12 bg-[#1a0e08] px-6 text-[0.9375rem] text-[#fff6ef] hover:bg-[#2c1e15]">
+              <Icon name="letter-bold-duotone" /> {profile.email}
+            </a>
+            <a href={profile.resumePdf} download className="btn h-12 bg-[#fff6ef] px-6 text-[0.9375rem] text-[#1a0e08] hover:bg-white">
+              <Icon name="download-minimalistic-bold" /> Resume
+            </a>
           </div>
         </div>
+      </div>
 
-        <div className="mt-10 flex items-center gap-2 text-xs text-subtle">
-          <Logo size="size-6" /> © {profile.name}
+      <div className="border-t border-line">
+        <div className="container-wide flex flex-wrap items-center justify-between gap-4 py-8 text-sm text-subtle">
+          <span className="flex items-center gap-2">
+            <Logo size="size-6" /> © {profile.name}
+          </span>
+          <span className="flex gap-5">
+            <a href={profile.github} target="_blank" rel="noopener noreferrer" className="hover:text-fg">
+              GitHub
+            </a>
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-fg">
+              LinkedIn
+            </a>
+            <a href="#top" className="hover:text-fg">
+              Back to top
+            </a>
+          </span>
         </div>
       </div>
     </footer>

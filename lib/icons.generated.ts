@@ -54,7 +54,9 @@ export const solarIconNames = [
   "cloud-upload-bold-duotone",
   "cart-large-2-bold-duotone",
   "monitor-bold-duotone",
-  "calendar-mark-bold-duotone"
+  "calendar-mark-bold-duotone",
+  "copy-linear",
+  "check-read-linear"
 ] as const;
 
 export type SolarIconName = (typeof solarIconNames)[number];

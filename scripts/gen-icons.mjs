@@ -66,6 +66,8 @@ const SOLAR = [
   "cart-large-2-bold-duotone",
   "monitor-bold-duotone",
   "calendar-mark-bold-duotone",
+  "copy-linear",
+  "check-read-linear",
 ];
 
 const BRANDS = [

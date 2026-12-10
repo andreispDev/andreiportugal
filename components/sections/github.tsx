@@ -1,4 +1,5 @@
-import { BrandIcon, Icon } from "@/components/icon";
+import { BrandIcon } from "@/components/icon";
+import { SectionHead } from "@/components/section-head";
 import { GITHUB_USER, getContributions, type Day } from "@/lib/github";
 
 const fmtDay = (iso: string) =>
@@ -38,45 +39,37 @@ export async function GithubActivity() {
   const cols = { "--weeks": weeks.length } as React.CSSProperties;
 
   return (
-    <section id="activity" aria-labelledby="activity-title" className="container-x py-20 md:py-24">
-      <div className="flex flex-wrap items-end justify-between gap-6" data-reveal>
-        <div className="max-w-md">
-          <p className="eyebrow">
-            <Icon name="git-branch-bold-duotone" /> GitHub
-          </p>
-          <h2 id="activity-title" className="mt-3 text-3xl font-semibold tracking-[-0.04em] md:text-[2.25rem] md:leading-[1.1]">
-            Commits, not just claims.
-          </h2>
-        </div>
+    <section id="activity" aria-labelledby="activity-title" className="container-wide py-20 md:py-28">
+      <SectionHead id="activity-title" title="Commits, not just claims." sub="A year of work on GitHub, refreshed every hour.">
         <a href={profileUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
           <BrandIcon name="github" className="size-4 text-fg!" /> @{GITHUB_USER}
         </a>
-      </div>
+      </SectionHead>
 
-      <div className="card mt-8 p-5 md:p-6" data-reveal>
+      <div className="shell mt-12" data-reveal>
         {contrib && s ? (
           <>
-            <dl className="grid grid-cols-3 gap-4">
-              <div>
+            <dl className="grid grid-cols-3 gap-px border-b border-line bg-line">
+              <div className="bg-surface p-5 md:px-7">
                 <dt className="text-xs text-subtle">Last 12 months</dt>
-                <dd className="mt-1 text-2xl font-medium tracking-tight">{contrib.total.toLocaleString("en-US")}</dd>
+                <dd className="mt-1 text-2xl font-semibold tracking-[-0.04em] md:text-3xl">{contrib.total.toLocaleString("en-US")}</dd>
               </div>
-              <div>
+              <div className="bg-surface p-5 md:px-7">
                 <dt className="text-xs text-subtle">Longest streak</dt>
-                <dd className="mt-1 text-2xl font-medium tracking-tight">
+                <dd className="mt-1 text-2xl font-semibold tracking-[-0.04em] md:text-3xl">
                   {s.longest} <span className="text-sm text-muted">days</span>
                 </dd>
               </div>
-              <div>
+              <div className="bg-surface p-5 md:px-7">
                 <dt className="text-xs text-subtle">Busiest day</dt>
-                <dd className="mt-1 text-2xl font-medium tracking-tight">
+                <dd className="mt-1 text-2xl font-semibold tracking-[-0.04em] md:text-3xl">
                   {s.busiest.count} <span className="text-sm text-muted">· {fmtDay(s.busiest.date)}</span>
                 </dd>
               </div>
             </dl>
 
             <div
-              className="gh-scroll mt-6 overflow-x-auto pb-2"
+              className="gh-scroll mx-5 mt-6 overflow-x-auto pb-2 md:mx-7"
               dir="rtl"
               tabIndex={0}
               role="region"
@@ -111,7 +104,7 @@ export async function GithubActivity() {
               </div>
             </div>
 
-            <div className="mt-3 flex items-center justify-between gap-4 text-[0.6875rem] text-subtle">
+            <div className="mx-5 mb-5 mt-3 flex items-center justify-between gap-4 text-[0.6875rem] text-subtle md:mx-7 md:mb-6">
               <span>Refreshed hourly from GitHub</span>
               <span className="flex items-center gap-1.5" aria-hidden="true">
                 Less
@@ -123,7 +116,7 @@ export async function GithubActivity() {
             </div>
           </>
         ) : (
-          <p className="text-sm text-muted">
+          <p className="p-6 text-sm text-muted">
             The contribution graph couldn&apos;t be loaded right now.{" "}
             <a href={profileUrl} className="text-brand-text underline underline-offset-4">
               View it on GitHub

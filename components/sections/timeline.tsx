@@ -1,21 +1,14 @@
 import { Icon } from "@/components/icon";
+import { SectionHead } from "@/components/section-head";
 import { timeline } from "@/lib/resume";
 
 export function Timeline() {
   return (
-    <section id="experience" aria-labelledby="experience-title" className="border-y border-line bg-bg-alt/60 py-20 md:py-28">
-      <div className="container-x">
-        <div className="max-w-xl" data-reveal>
-          <p className="eyebrow">
-            <Icon name="history-bold-duotone" /> Experience
-          </p>
-          <h2 id="experience-title" className="mt-3 text-3xl font-semibold tracking-[-0.04em] md:text-[2.5rem] md:leading-[1.1]">
-            The road so far.
-          </h2>
-          <p className="mt-4 text-muted">From college and an internship to building full-stack solutions.</p>
-        </div>
+    <section id="experience" aria-labelledby="experience-title" className="container-wide py-20 md:py-28">
+      <SectionHead id="experience-title" title="The road so far." sub="From college and an internship to building full-stack solutions." />
 
-        <div className="tl mt-14" data-timeline>
+      <div className="shell mt-12 px-6 py-10 md:px-10 md:py-12" data-reveal>
+        <div className="tl" data-timeline>
           <div className="tl-rail" aria-hidden="true">
             <div className="tl-fill" />
           </div>
@@ -35,7 +28,7 @@ export function Timeline() {
                 <div className="md:pl-12">
                   <div className="flex flex-wrap items-center gap-2">
                     <Icon name={t.icon} className="size-4 text-subtle" />
-                    <h3 className="text-lg font-medium tracking-tight">{t.title}</h3>
+                    <h3 className="text-lg font-semibold tracking-[-0.02em]">{t.title}</h3>
                     {t.current && (
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-2 py-0.5 text-[0.6875rem] text-brand-text">
                         <span className="size-1.5 animate-pulse rounded-full bg-brand-text" /> now
