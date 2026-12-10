@@ -46,7 +46,7 @@ export function Work() {
       id="work"
       label="Work"
       title="Systems I build at work."
-      sub="Internal tools for the Philippine Navy. The code is private, so I walk through them on request."
+      sub="Internal tools used every day by the teams I work with. The code is private, so I walk through them on request."
     >
       <ul className="grid-lines" data-reveal>
         {projects.map((p) => (

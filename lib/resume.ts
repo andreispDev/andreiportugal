@@ -14,7 +14,7 @@ export const profile = {
   yearsExperience: 3,
   resumePdf: "/resume/Ronald-Andrei-Portugal-Resume.pdf",
   summary:
-    "Full-stack developer with 3 years of experience building web applications for the government sector, including leading frontend work on an internal monitoring system.",
+    "Full-stack developer with 3 years of experience building web applications, including leading frontend work on an internal monitoring system.",
   focus:
     "Works mainly with React, Next.js, TypeScript, Node.js and PostgreSQL. Currently learning how AI and automation can make everyday work easier, building AI features with local LLMs and vector search and trying out new tools that fit into the systems teams already use.",
 };
@@ -39,7 +39,7 @@ export const projects: Project[] = [
     id: "inventory",
     title: "AI-Powered Inventory System",
     role: "Full-Stack Developer",
-    org: "Philippine Navy",
+    org: "Current employer",
     period: "Present",
     icon: "box-bold-duotone",
     blurb:
@@ -56,7 +56,7 @@ export const projects: Project[] = [
     id: "awareness",
     title: "Awareness Reporting Platform",
     role: "Full-Stack Developer",
-    org: "Philippine Navy",
+    org: "Current employer",
     period: "2024",
     icon: "shield-keyhole-bold-duotone",
     blurb:
@@ -73,7 +73,7 @@ export const projects: Project[] = [
     id: "monitoring",
     title: "Monitoring System",
     role: "Frontend Lead",
-    org: "Philippine Navy",
+    org: "Current employer",
     period: "2023",
     icon: "map-point-wave-bold-duotone",
     blurb:
@@ -263,7 +263,7 @@ export const timeline: TimelineEntry[] = [
     id: "fullstack",
     when: "2025 – Present",
     title: "Full-Stack Developer",
-    place: "Philippine Navy",
+    place: "Current role",
     icon: "case-minimalistic-bold-duotone",
     body: "Grew from maintaining systems and shipping enhancements to building complete solutions end to end.",
     current: true,
@@ -272,7 +272,7 @@ export const timeline: TimelineEntry[] = [
     id: "frontend",
     when: "2023 – 2025",
     title: "Frontend Developer",
-    place: "Philippine Navy",
+    place: "Same team, before going full-stack",
     icon: "palette-round-bold-duotone",
     body: "My first role after college: building clean, responsive interfaces and improving the user experience of internal systems.",
   },
@@ -407,10 +407,10 @@ export function resumeContext(): string {
     `Contact: ${profile.email} · GitHub ${profile.github} · LinkedIn ${profile.linkedin}`,
     `Summary: ${profile.summary} ${profile.focus}`,
     "",
-    "Career path: 2019–2023 BS IT at LSPU Los Baños; internship at Lamina Studios, Feb–May 2023 (built website pages and worked on Solitary Studios, a startup project that is now a company); 2023–2025 Frontend Developer at the Philippine Navy; became interested in backend development in 2024; Full-Stack Developer since 2025, growing from maintaining systems and enhancements to building complete solutions, including projects that help his organization in its day-to-day work. He is still learning and honing his skills to become a full-stack engineer, and is adapting AI into how he works.",
+    "Career path: 2019–2023 BS IT at LSPU Los Baños; internship at Lamina Studios, Feb–May 2023 (built website pages and worked on Solitary Studios, a startup project that is now a company); 2023–2025 Frontend Developer at his current employer; became interested in backend development in 2024; Full-Stack Developer since 2025, growing from maintaining systems and enhancements to building complete solutions, including projects that help his organization in its day-to-day work. He is still learning and honing his skills to become a full-stack engineer, and is adapting AI into how he works.",
     `Resume PDF: downloadable from this site (${profile.resumePdf}).`,
     "",
-    "WORK EXPERIENCE (all at the Philippine Navy):",
+    "WORK EXPERIENCE (internal systems at his current employer, which is not named on this site):",
   ];
   for (const p of projects) {
     lines.push(

@@ -21,21 +21,21 @@ On the tech side he is into automation and digging deeper into how AI will evolv
     keys: /inventor|stock|forecast/,
     answer: () => {
       const p = project("inventory");
-      return `${p.title} (${p.role}, ${p.org}, ${p.period}):\n${bullets(p.highlights)}`;
+      return `${p.title} (${p.role}, ${p.period}):\n${bullets(p.highlights)}`;
     },
   },
   {
     keys: /awareness|report|insider|survey|encrypt/,
     answer: () => {
       const p = project("awareness");
-      return `${p.title} (${p.role}, ${p.org}):\n${bullets(p.highlights)}`;
+      return `${p.title} (${p.role}):\n${bullets(p.highlights)}`;
     },
   },
   {
     keys: /monitor|map|leaflet|livewire|lead|threat/,
     answer: () => {
       const p = project("monitoring");
-      return `${p.title} (${p.role}, ${p.org}, from ${p.period}):\n${bullets(p.highlights)}`;
+      return `${p.title} (${p.role}, from ${p.period}):\n${bullets(p.highlights)}`;
     },
   },
   {
@@ -69,9 +69,9 @@ On the tech side he is into automation and digging deeper into how AI will evolv
       `You can reach Andrei at ${profile.email}. GitHub: ${profile.github} · LinkedIn: ${profile.linkedin}.`,
   },
   {
-    keys: /experience|work|job|year|navy|who|about|summary|background/,
+    keys: /experience|work|job|year|who|about|summary|background/,
     answer: () =>
-      `${profile.summary} ${profile.focus}\nAt the Philippine Navy he has worked on:\n${bullets(
+      `${profile.summary} ${profile.focus}\nAt work he has built:\n${bullets(
         projects.map((p) => `${p.role}, ${p.title}`),
       )}`,
   },

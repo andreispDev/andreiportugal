@@ -49,7 +49,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main" className="skip-link">
           Skip to content
         </a>
+        <div className="atmos" aria-hidden="true">
+          <span />
+          <span />
+        </div>
         {children}
+        <div className="grain" aria-hidden="true" />
       </body>
     </html>
   );

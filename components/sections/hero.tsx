@@ -5,7 +5,7 @@ import { profile } from "@/lib/resume";
 const d = (n: number) => ({ "--d": n }) as React.CSSProperties;
 
 const FACTS = [
-  { value: `${profile.yearsExperience}+`, label: "years building government systems" },
+  { value: `${profile.yearsExperience}+`, label: "years building production systems" },
   { value: "6", label: "featured projects on GitHub" },
   { value: "3", label: "apps live on the web" },
 ];
@@ -26,7 +26,7 @@ export function Hero() {
       </h1>
 
       <p className="hero-in mx-auto mt-6 max-w-lg text-[1.0625rem] leading-relaxed text-muted text-pretty" style={d(2)}>
-        Full-stack developer. I build internal systems for the Philippine Navy and ship my own apps on GitHub, from
+        Full-stack developer. I build internal systems at work and ship my own apps on GitHub, from
         an online bakery to an offline-first point of sale.
       </p>
 
