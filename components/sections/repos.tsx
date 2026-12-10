@@ -1,7 +1,30 @@
 import { BrandIcon, Icon } from "@/components/icon";
 import { Section } from "@/components/section-head";
+import { Thumb } from "@/components/thumb";
+import brainbox from "@/assets/projects/brainbox.webp";
+import casacrumb from "@/assets/projects/casacrumb.webp";
+import mintflow from "@/assets/projects/mintflow.webp";
+import type { StaticImageData } from "next/image";
+import type { SolarIconName } from "@/lib/icons.generated";
 import { TechChip } from "@/components/tech-chip";
 import { profile, repos } from "@/lib/resume";
+
+const SHOTS: Record<string, StaticImageData> = {
+  casacrumb,
+  mintflow,
+  brainbox,
+};
+const NO_SHOT: Record<string, { icon: SolarIconName; note: string }> = {
+  kahel: { icon: "monitor-bold-duotone", note: "Android app, no web preview" },
+  store: {
+    icon: "cart-large-2-bold-duotone",
+    note: "In progress, preview soon",
+  },
+  monorepo: {
+    icon: "layers-minimalistic-bold-duotone",
+    note: "Starter kit, see the code",
+  },
+};
 
 const LANG = { TypeScript: "#3178c6", JavaScript: "#d4b830" } as const;
 
@@ -27,6 +50,12 @@ export function Repos() {
       <ul className="grid-lines sm:grid-cols-2" data-reveal>
         {repos.map((r) => (
           <li key={r.id} className="group flex flex-col">
+            <Thumb
+              alt={`${r.name} home page`}
+              light={SHOTS[r.id]}
+              icon={NO_SHOT[r.id]?.icon ?? "code-square-bold-duotone"}
+              note={NO_SHOT[r.id]?.note ?? "See the code on GitHub"}
+            />
             <div className="flex flex-1 flex-col p-6">
               <div className="flex items-center justify-between gap-3">
                 <h3 className="text-lg font-semibold tracking-[-0.025em]">

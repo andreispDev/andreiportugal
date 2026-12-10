@@ -468,6 +468,20 @@ body {
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--pop) 35%, transparent);
 }
 
+/* ---------- Project thumbnails ---------- */
+.thumb {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+}
+.thumb img {
+  transition: scale 0.6s var(--ease-out-quint);
+}
+.group:hover .thumb img {
+  scale: 1.03;
+}
+
 /* ---------- Brand logos ---------- */
 .logo {
   color: var(--subtle);

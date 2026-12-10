@@ -1,43 +1,69 @@
 import { Icon } from "@/components/icon";
 import { Section } from "@/components/section-head";
 import { TechChip } from "@/components/tech-chip";
+import { Thumb } from "@/components/thumb";
+import invDark from "@/assets/projects/inventory-dashboard-dark.webp";
+import invLight from "@/assets/projects/inventory-dashboard-light.webp";
 import { clientProjects, profile, projects, type Project } from "@/lib/resume";
 
-const ask = (subject: string) => `mailto:${profile.email}?subject=${encodeURIComponent(subject)}`;
+const ask = (subject: string) =>
+  `mailto:${profile.email}?subject=${encodeURIComponent(subject)}`;
 
 function Row({ p }: { p: Project }) {
   return (
-    <li className="grid gap-4 p-6 md:grid-cols-[1fr_1.1fr] md:gap-8">
-      <div className="flex flex-col">
-        <span className="mb-4 grid size-10 place-items-center rounded-xl border border-line bg-accent-soft">
-          <Icon name={p.icon} className="size-5 text-brand-text" />
-        </span>
-        <p className="text-xs text-subtle">
-          {p.role}
-          {p.period && ` · ${p.period}`}
-        </p>
-        <h3 className="mt-1.5 text-lg font-semibold tracking-[-0.025em]">{p.title}</h3>
-        <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{p.blurb}</p>
-        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies">
-          {p.tech.slice(0, 5).map((t) => (
-            <TechChip key={t} name={t} />
+    <li className="group">
+      {p.id === "inventory" && (
+        <Thumb
+          alt={`${p.title} dashboard`}
+          light={invLight}
+          dark={invDark}
+          icon="lock-keyhole-minimalistic-bold-duotone"
+          note=""
+          className="aspect-[2/1]"
+        />
+      )}
+      <div className="grid gap-4 p-6 md:grid-cols-[1fr_1.1fr] md:gap-8">
+        <div className="flex flex-col">
+          <span className="mb-4 grid size-10 place-items-center rounded-xl border border-line bg-accent-soft">
+            <Icon name={p.icon} className="size-5 text-brand-text" />
+          </span>
+          <p className="text-xs text-subtle">
+            {p.role}
+            {p.period && ` · ${p.period}`}
+          </p>
+          <h3 className="mt-1.5 text-lg font-semibold tracking-[-0.025em]">
+            {p.title}
+          </h3>
+          <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">
+            {p.blurb}
+          </p>
+          <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies">
+            {p.tech.slice(0, 5).map((t) => (
+              <TechChip key={t} name={t} />
+            ))}
+          </ul>
+          <a
+            href={ask(`Walkthrough: ${p.title}`)}
+            className="mt-auto flex w-fit items-center gap-1 pt-5 text-sm font-medium hover:text-brand-text"
+          >
+            Request a walkthrough{" "}
+            <Icon name="arrow-right-linear" className="size-3.5" />
+          </a>
+        </div>
+        <ol className="space-y-3 border-line md:border-l md:pl-8">
+          {p.highlights.slice(0, 3).map((h, n) => (
+            <li
+              key={h}
+              className="flex gap-3 text-sm leading-relaxed text-muted"
+            >
+              <span className="font-mono text-xs leading-6 text-subtle">
+                0{n + 1}
+              </span>
+              {h}
+            </li>
           ))}
-        </ul>
-        <a
-          href={ask(`Walkthrough: ${p.title}`)}
-          className="mt-auto flex w-fit items-center gap-1 pt-5 text-sm font-medium hover:text-brand-text"
-        >
-          Request a walkthrough <Icon name="arrow-right-linear" className="size-3.5" />
-        </a>
+        </ol>
       </div>
-      <ol className="space-y-3 border-line md:border-l md:pl-8">
-        {p.highlights.slice(0, 3).map((h, n) => (
-          <li key={h} className="flex gap-3 text-sm leading-relaxed text-muted">
-            <span className="font-mono text-xs leading-6 text-subtle">0{n + 1}</span>
-            {h}
-          </li>
-        ))}
-      </ol>
     </li>
   );
 }
@@ -66,12 +92,15 @@ export function Work() {
               <Icon name={p.icon} className="size-5 text-brand-text" />
             </span>
             <p className="mt-4 font-semibold tracking-[-0.02em]">{p.title}</p>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted">{p.blurb}</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted">
+              {p.blurb}
+            </p>
             <a
               href={ask(`About: ${p.title}`)}
               className="mt-auto flex w-fit items-center gap-1 pt-4 text-sm font-medium hover:text-brand-text"
             >
-              Ask about it <Icon name="arrow-right-linear" className="size-3.5" />
+              Ask about it{" "}
+              <Icon name="arrow-right-linear" className="size-3.5" />
             </a>
           </li>
         ))}
