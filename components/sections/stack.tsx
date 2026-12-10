@@ -8,7 +8,7 @@ export function Stack() {
         <p className="eyebrow">
           <Icon name="programming-bold-duotone" /> Tech stack
         </p>
-        <h2 id="stack-title" className="mt-3 text-3xl font-medium tracking-[-0.025em] md:text-[2.5rem] md:leading-[1.1]">
+        <h2 id="stack-title" className="mt-3 text-3xl font-semibold tracking-[-0.04em] md:text-[2.5rem] md:leading-[1.1]">
           What I build with.
         </h2>
         <p className="mt-4 text-muted">Hover a logo to see what it is and where I&apos;ve used it.</p>

@@ -116,13 +116,14 @@ export function SiteHeader({ icons }: { icons: Icons }) {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
-        scrolled || open
-          ? "border-line bg-bg/80 backdrop-blur-md"
-          : "border-transparent"
-      }`}
+      className="sticky top-0 z-50 px-3 pt-3"
     >
-      <div className="container-x flex h-14 items-center gap-6">
+      <div
+        className={`mx-auto max-w-[50rem] rounded-2xl border border-line bg-bg/85 backdrop-blur-md transition-shadow duration-300 ${
+          scrolled || open ? "shadow-[var(--shadow)]" : ""
+        }`}
+      >
+      <div className="flex h-14 items-center gap-6 px-3 md:px-4">
         <a
           href="#top"
           aria-label="Andrei Portugal, back to top"
@@ -201,7 +202,7 @@ export function SiteHeader({ icons }: { icons: Icons }) {
         id="mobile-nav"
         aria-label="Mobile"
         hidden={!open}
-        className="container-x border-t border-line pb-4 md:hidden"
+        className="border-t border-line px-3 pb-4 md:hidden"
       >
         <ul className="grid gap-1 pt-3">
           {NAV.map((n) => (
@@ -233,6 +234,7 @@ export function SiteHeader({ icons }: { icons: Icons }) {
           </a>
         </div>
       </nav>
+      </div>
     </header>
   );
 }

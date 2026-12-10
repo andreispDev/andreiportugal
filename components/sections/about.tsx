@@ -8,7 +8,7 @@ export function About() {
         <p className="eyebrow">
           <Icon name="user-rounded-bold-duotone" /> About
         </p>
-        <h2 id="about-title" className="mt-3 text-3xl font-medium tracking-[-0.025em] md:text-[2.25rem] md:leading-[1.1]">
+        <h2 id="about-title" className="mt-3 text-3xl font-semibold tracking-[-0.04em] md:text-[2.25rem] md:leading-[1.1]">
           A bit about me.
         </h2>
       </div>

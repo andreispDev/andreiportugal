@@ -23,7 +23,7 @@ function Footer() {
           />
           <div className="flex flex-wrap items-end justify-between gap-8">
             <div className="max-w-xl">
-              <h2 className="text-3xl font-medium tracking-[-0.025em] md:text-[2.5rem] md:leading-[1.1]">
+              <h2 className="text-3xl font-semibold tracking-[-0.04em] md:text-[2.5rem] md:leading-[1.1]">
                 Have a system to build?
               </h2>
               <p className="mt-3 text-muted">Open to full-stack and frontend roles. The quickest way to reach me is email.</p>

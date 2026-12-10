@@ -79,7 +79,7 @@ export function Projects() {
         </p>
         <h2
           id="projects-title"
-          className="mt-3 text-3xl font-medium tracking-[-0.025em] md:text-[2.25rem] md:leading-[1.1]"
+          className="mt-3 text-3xl font-semibold tracking-[-0.04em] md:text-[2.25rem] md:leading-[1.1]"
         >
           Things I&apos;ve built.
         </h2>

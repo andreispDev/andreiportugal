@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } fro
 
 // Swatch = the ramp's 300 and 800 steps (see the palette blocks in globals.css).
 export const PALETTES = [
+  { id: "ember", label: "Ember", light: "#d4c1ab", dark: "#2c1e15" },
   { id: "stone", label: "Stone", light: "#d6d3d1", dark: "#292524" },
   { id: "zinc", label: "Zinc", light: "#d4d4d8", dark: "#27272a" },
   { id: "slate", label: "Slate", light: "#cbd5e1", dark: "#1e293b" },
@@ -16,12 +17,12 @@ function subscribe(cb: () => void) {
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-palette"] });
   return () => mo.disconnect();
 }
-const getPalette = () => document.documentElement.dataset.palette ?? "stone";
+const getPalette = () => document.documentElement.dataset.palette ?? "ember";
 
 function applyPalette(id: string) {
   const html = document.documentElement;
   html.classList.add("theme-switching");
-  if (id === "stone") delete html.dataset.palette;
+  if (id === "ember") delete html.dataset.palette;
   else html.dataset.palette = id;
   requestAnimationFrame(() => requestAnimationFrame(() => html.classList.remove("theme-switching")));
   try {
@@ -30,7 +31,7 @@ function applyPalette(id: string) {
 }
 
 export function PalettePicker({ icon, className }: { icon: ReactNode; className: string }) {
-  const palette = useSyncExternalStore(subscribe, getPalette, () => "stone");
+  const palette = useSyncExternalStore(subscribe, getPalette, () => "ember");
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);

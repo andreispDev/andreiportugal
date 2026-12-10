@@ -6,6 +6,19 @@
 /* Palettes: each theme is an 11-step neutral ramp (Tailwind-style 50–950).
    Light/dark tokens below are derived from whichever ramp is active. */
 :root,
+:root[data-palette="ember"] {
+  --c50: #f8f4ee;
+  --c100: #f1e9df;
+  --c200: #e6d9ca;
+  --c300: #d4c1ab;
+  --c400: #a8907a;
+  --c500: #7d6553;
+  --c600: #5e4a3c;
+  --c700: #46362b;
+  --c800: #2c1e15;
+  --c900: #1a0e08;
+  --c950: #110804;
+}
 :root[data-palette="stone"] {
   --c50: #fafaf9;
   --c100: #f5f5f4;
@@ -76,7 +89,7 @@
   color-scheme: light;
   --bg: var(--c50);
   --bg-alt: var(--c100);
-  --surface: #ffffff;
+  --surface: color-mix(in oklab, var(--c50) 35%, #fff);
   --surface-2: var(--c100);
   --line: var(--c200);
   --line-strong: var(--c300);
@@ -85,13 +98,12 @@
   --subtle: color-mix(in oklab, var(--c600) 60%, var(--c500));
   --brand: var(--c900);
   --brand-hover: var(--c800);
-  --brand-text: var(--c700);
-  --grad-mid: var(--c500);
+  --brand-text: var(--accent-ink);
+  --grad-mid: var(--accent);
   --on-brand: var(--c50);
-  --brand-soft: color-mix(in srgb, var(--c700) 8%, transparent);
-  --orb-a: color-mix(in srgb, var(--c400) 22%, transparent);
-  --orb-b: color-mix(in srgb, var(--c200) 40%, transparent);
-  --orb-c: color-mix(in srgb, var(--c500) 10%, transparent);
+  --brand-soft: color-mix(in srgb, var(--accent) 10%, transparent);
+  --accent: #ff5b14;
+  --accent-ink: #c2410c;
   --dot: color-mix(in srgb, var(--c900) 16%, transparent);
   --dot-strong: color-mix(in srgb, var(--c900) 28%, transparent);
   --noise-opacity: 0.05;
@@ -112,13 +124,11 @@
   --subtle: color-mix(in oklab, var(--c400) 55%, var(--c500));
   --brand: var(--c200);
   --brand-hover: var(--c300);
-  --brand-text: var(--c300);
-  --grad-mid: var(--c400);
+  --brand-text: var(--accent-ink);
+  --grad-mid: var(--accent);
   --on-brand: var(--c900);
-  --brand-soft: color-mix(in srgb, var(--c300) 8%, transparent);
-  --orb-a: color-mix(in srgb, var(--c500) 16%, transparent);
-  --orb-b: color-mix(in srgb, var(--c600) 12%, transparent);
-  --orb-c: color-mix(in srgb, var(--c400) 6%, transparent);
+  --brand-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-ink: #ff8a4c;
   --dot: color-mix(in srgb, var(--c100) 12%, transparent);
   --dot-strong: color-mix(in srgb, var(--c100) 22%, transparent);
   --noise-opacity: 0.07;
@@ -150,6 +160,7 @@
   --color-brand-text: var(--brand-text);
   --color-on-brand: var(--on-brand);
   --color-brand-soft: var(--brand-soft);
+  --color-accent: var(--accent);
   --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, monospace;
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
@@ -159,16 +170,22 @@
 html {
   overflow-x: clip;
   scroll-behavior: smooth;
-  scroll-padding-top: 4.5rem;
+  scroll-padding-top: 5.5rem;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
+  --page-bg: var(--bg);
   overflow-x: clip;
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
+  letter-spacing: -0.01em;
+}
+
+h1, h2, h3 {
+  font-optical-sizing: auto;
 }
 
 ::selection {
@@ -225,6 +242,63 @@ body {
     radial-gradient(30% 35% at 0% 20%, rgb(0 0 0 / 0.6), transparent 75%);
 }
 
+/* Sunset hero: dark sky burning down to an orange horizon that melts into the page.
+   Content inside always reads light-on-dark, whatever the page theme. */
+.hero-sunset {
+  --fg: #fff6ef;
+  --muted: rgb(255 240 228 / 0.82);
+  --subtle: rgb(255 240 228 / 0.62);
+  --line: rgb(255 240 228 / 0.14);
+  --line-strong: rgb(255 240 228 / 0.24);
+  --surface: rgb(255 246 239 / 0.06);
+  --surface-2: rgb(255 246 239 / 0.12);
+  --brand: #fff;
+  --brand-hover: #fff1e6;
+  --brand-text: #ffb184;
+  --on-brand: #1a0e08;
+  --dot-strong: rgb(255 240 228 / 0.18);
+  color: var(--fg);
+  isolation: isolate;
+}
+.hero-sunset::before {
+  content: "";
+  position: absolute;
+  inset: -4.5rem 0 0;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    #140a05 0%,
+    #2a1309 30%,
+    #7a2306 62%,
+    #ff5b14 80%,
+    #ff7a2e 87%,
+    #ffc9a3 95%,
+    var(--page-bg) 100%
+  );
+}
+:root[data-theme="dark"] .hero-sunset::before {
+  background: linear-gradient(
+    to bottom,
+    #140a05 0%,
+    #2a1309 30%,
+    #7a2306 62%,
+    #ff5b14 82%,
+    #b8380a 91%,
+    var(--page-bg) 100%
+  );
+}
+.hero-sunset .btn-ghost {
+  background: rgb(255 246 239 / 0.08);
+  border-color: rgb(255 240 228 / 0.22);
+  backdrop-filter: blur(8px);
+}
+.hero-sunset .btn-ghost:hover {
+  background: rgb(255 246 239 / 0.16);
+}
+.hero-sunset .btn-primary {
+  box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.6);
+}
+
 /* Portrait: cut-out photo (grain baked in) fading out toward the bottom. */
 .portrait {
   position: relative;
@@ -240,33 +314,6 @@ body {
   mask-image: radial-gradient(circle at 50% 42%, #000 0%, transparent 62%);
 }
 
-.orb {
-  position: absolute;
-  width: 60vmax;
-  height: 60vmax;
-  border-radius: 50%;
-  will-change: transform;
-}
-.orb-a {
-  top: -28vmax;
-  left: -12vmax;
-  background: radial-gradient(circle at center, var(--orb-a), transparent 62%);
-  animation: drift-a 26s ease-in-out infinite alternate;
-}
-.orb-b {
-  top: -20vmax;
-  right: -22vmax;
-  background: radial-gradient(circle at center, var(--orb-b), transparent 62%);
-  animation: drift-b 32s ease-in-out infinite alternate;
-}
-.orb-c {
-  top: 55vh;
-  left: 30vw;
-  width: 50vmax;
-  height: 50vmax;
-  background: radial-gradient(circle at center, var(--orb-c), transparent 62%);
-  animation: drift-c 38s ease-in-out infinite alternate;
-}
 
 .noise {
   position: absolute;
@@ -276,15 +323,6 @@ body {
   animation: grain 1.2s steps(4) infinite;
 }
 
-@keyframes drift-a {
-  to { transform: translate3d(14vmax, 10vmax, 0) scale(1.12); }
-}
-@keyframes drift-b {
-  to { transform: translate3d(-12vmax, 14vmax, 0) scale(0.92); }
-}
-@keyframes drift-c {
-  to { transform: translate3d(-18vmax, -12vmax, 0) scale(1.15); }
-}
 @keyframes grain {
   0% { transform: translate3d(0, 0, 0); }
   25% { transform: translate3d(-4%, 3%, 0); }
@@ -310,15 +348,14 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   color: var(--brand-text);
 }
 
 .text-gradient {
-  background: linear-gradient(100deg, var(--brand-text) 0%, var(--grad-mid) 45%, var(--fg) 110%);
+  background: linear-gradient(100deg, #ffc9a3 0%, #ff7a2e 45%, #ff5b14 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -331,7 +368,7 @@ body {
   gap: 0.5rem;
   height: 2.375rem;
   padding-inline: 0.95rem;
-  border-radius: 7px;
+  border-radius: 11px;
   font-size: 0.875rem;
   font-weight: 500;
   white-space: nowrap;
@@ -381,7 +418,7 @@ body {
   position: relative;
   border: 1px solid var(--line);
   background: var(--surface);
-  border-radius: 12px;
+  border-radius: 18px;
   isolation: isolate;
   transition: border-color 0.25s, transform 0.4s var(--ease-out-quint);
 }
