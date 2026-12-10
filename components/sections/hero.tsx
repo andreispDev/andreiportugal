@@ -1,5 +1,6 @@
 import { CopyEmail } from "@/components/copy-email";
 import { Icon } from "@/components/icon";
+import { HeroCode } from "@/components/hero-code";
 import { profile } from "@/lib/resume";
 
 const d = (n: number) => ({ "--d": n }) as React.CSSProperties;
@@ -12,7 +13,8 @@ const FACTS = [
 
 export function Hero() {
   return (
-    <section id="top" className="container-x pb-16 pt-16 text-center md:pb-20 md:pt-24">
+    <section id="top" className="container-x relative isolate pb-16 pt-16 text-center md:pb-20 md:pt-24">
+      <HeroCode />
       <a href="#contact" className="hero-in kicker gap-2 hover:text-fg">
         <span className="dot" /> Open to full-stack &amp; frontend roles
         <Icon name="arrow-right-linear" className="size-3.5" />

@@ -22,6 +22,7 @@
   --brand-text: var(--accent);
   --brand-soft: var(--accent-soft);
   --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -12px rgb(0 0 0 / 0.12);
+  --code-opacity: 0.55;
 }
 
 :root[data-theme="dark"] {
@@ -40,6 +41,7 @@
   --accent: #5eead4;
   --accent-soft: #10211f;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -12px rgb(0 0 0 / 0.7);
+  --code-opacity: 0.5;
 }
 
 @theme inline {
@@ -414,6 +416,53 @@ body {
 @keyframes dot {
   0%, 100% { opacity: 0.3; transform: translateY(0); }
   50% { opacity: 1; transform: translateY(-2px); }
+}
+
+/* ---------- Hero background code ---------- */
+.hero-code {
+  position: absolute;
+  z-index: -1;
+  top: -4rem;
+  bottom: 0;
+  left: 50%;
+  width: min(100vw, 76rem);
+  translate: -50% 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-inline: 1.5rem;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  text-align: left;
+  color: var(--subtle);
+  opacity: var(--code-opacity);
+  filter: blur(1.6px);
+  /* Fade out toward the centre (where the name sits) and toward every edge. */
+  mask-image:
+    radial-gradient(ellipse 34% 46% at 50% 42%, transparent 35%, #000 100%),
+    linear-gradient(to bottom, transparent, #000 18%, #000 60%, transparent);
+  mask-composite: intersect;
+}
+.hero-code pre {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.7;
+  white-space: pre;
+}
+.hero-code pre:last-child {
+  padding-top: 6rem;
+}
+@media (max-width: 767px) {
+  .hero-code pre:last-child {
+    display: none;
+  }
+  .hero-code {
+    justify-content: center;
+    opacity: calc(var(--code-opacity) * 0.6);
+    mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 45%, transparent 85%);
+  }
 }
 
 /* ---------- Brand logos ---------- */
