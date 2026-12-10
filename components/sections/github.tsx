@@ -1,5 +1,5 @@
 import { BrandIcon } from "@/components/icon";
-import { SectionHead } from "@/components/section-head";
+import { Section } from "@/components/section-head";
 import { GITHUB_USER, getContributions, type Day } from "@/lib/github";
 
 const fmtDay = (iso: string) =>
@@ -39,37 +39,41 @@ export async function GithubActivity() {
   const cols = { "--weeks": weeks.length } as React.CSSProperties;
 
   return (
-    <section id="activity" aria-labelledby="activity-title" className="container-wide py-20 md:py-28">
-      <SectionHead id="activity-title" title="Commits, not just claims." sub="A year of work on GitHub, refreshed every hour.">
+    <Section
+      id="activity"
+      label="GitHub"
+      title="Commits, not just claims."
+      sub="A year of work on GitHub, refreshed every hour."
+      action={
         <a href={profileUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
           <BrandIcon name="github" className="size-4 text-fg!" /> @{GITHUB_USER}
         </a>
-      </SectionHead>
-
-      <div className="shell mt-12" data-reveal>
+      }
+    >
+      <div className="card overflow-hidden" data-reveal>
         {contrib && s ? (
           <>
             <dl className="grid grid-cols-3 gap-px border-b border-line bg-line">
-              <div className="bg-surface p-5 md:px-7">
+              <div className="bg-surface p-5">
                 <dt className="text-xs text-subtle">Last 12 months</dt>
-                <dd className="mt-1 text-2xl font-semibold tracking-[-0.04em] md:text-3xl">{contrib.total.toLocaleString("en-US")}</dd>
+                <dd className="mt-1 text-2xl font-semibold tracking-[-0.04em]">{contrib.total.toLocaleString("en-US")}</dd>
               </div>
-              <div className="bg-surface p-5 md:px-7">
+              <div className="bg-surface p-5">
                 <dt className="text-xs text-subtle">Longest streak</dt>
-                <dd className="mt-1 text-2xl font-semibold tracking-[-0.04em] md:text-3xl">
+                <dd className="mt-1 text-2xl font-semibold tracking-[-0.04em]">
                   {s.longest} <span className="text-sm text-muted">days</span>
                 </dd>
               </div>
-              <div className="bg-surface p-5 md:px-7">
+              <div className="bg-surface p-5">
                 <dt className="text-xs text-subtle">Busiest day</dt>
-                <dd className="mt-1 text-2xl font-semibold tracking-[-0.04em] md:text-3xl">
+                <dd className="mt-1 text-2xl font-semibold tracking-[-0.04em]">
                   {s.busiest.count} <span className="text-sm text-muted">· {fmtDay(s.busiest.date)}</span>
                 </dd>
               </div>
             </dl>
 
             <div
-              className="gh-scroll mx-5 mt-6 overflow-x-auto pb-2 md:mx-7"
+              className="gh-scroll mx-5 mt-6 overflow-x-auto pb-2"
               dir="rtl"
               tabIndex={0}
               role="region"
@@ -104,7 +108,7 @@ export async function GithubActivity() {
               </div>
             </div>
 
-            <div className="mx-5 mb-5 mt-3 flex items-center justify-between gap-4 text-[0.6875rem] text-subtle md:mx-7 md:mb-6">
+            <div className="mx-5 mb-5 mt-3 flex items-center justify-between gap-4 text-[0.6875rem] text-subtle ">
               <span>Refreshed hourly from GitHub</span>
               <span className="flex items-center gap-1.5" aria-hidden="true">
                 Less
@@ -125,6 +129,6 @@ export async function GithubActivity() {
           </p>
         )}
       </div>
-    </section>
+    </Section>
   );
 }

@@ -198,7 +198,7 @@ function Chat({ icons, open, onClose }: { icons: Icons; open: boolean; onClose: 
       </div>
 
       {error && (
-        <p role="alert" className="border-t border-line bg-surface-2 px-4 py-2 text-xs text-[#c2410c] dark:text-[#fb923c]">
+        <p role="alert" className="border-t border-line bg-surface-2 px-4 py-2 text-xs text-red-700 dark:text-red-400">
           {error}
         </p>
       )}

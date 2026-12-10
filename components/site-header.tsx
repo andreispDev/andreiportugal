@@ -77,18 +77,18 @@ export function SiteHeader({ icons }: { icons: Icons }) {
   return (
     <header className="sticky top-0 z-50 px-3 pt-3">
       <div
-        className={`mx-auto max-w-[56rem] rounded-2xl border border-line bg-bg/85 backdrop-blur-md transition-shadow duration-300 ${
+        className={`mx-auto max-w-[46rem] rounded-2xl border border-line bg-surface/90 backdrop-blur-md transition-shadow duration-300 ${
           scrolled || open ? "shadow-[var(--shadow)]" : ""
         }`}
       >
-        <div className="flex h-14 items-center gap-6 px-3 md:px-4">
-          <a href="#top" aria-label="Andrei Portugal, back to top" className="flex items-center gap-2.5">
+        <div className="flex h-14 items-center gap-4 px-3">
+          <a href="#top" aria-label="Ronald Andrei Portugal, back to top" className="flex items-center gap-2.5">
             {icons.logo}
-            <span className="hidden text-[0.9375rem] font-semibold tracking-[-0.02em] lg:inline">Andrei Portugal</span>
+            <span className="sr-only">Ronald Andrei Portugal</span>
           </a>
 
           <nav aria-label="Primary" className="hidden md:block">
-            <ul className="flex items-center gap-0.5 text-sm">
+            <ul className="flex items-center text-sm">
               {NAV.map((n) => (
                 <li key={n.href}>
                   <a

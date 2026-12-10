@@ -15,44 +15,47 @@ import { profile } from "@/lib/resume";
 
 function Footer() {
   return (
-    <footer id="contact" className="container-wide pb-10 pt-8">
-      <div className="cta-panel px-6 py-16 text-center sm:px-12 md:py-24" data-reveal>
-        <p className="font-mono text-xs text-[#5eead4]">$ echo &quot;let&apos;s work together&quot;</p>
-        <h2 className="mx-auto mt-5 max-w-3xl text-[2.75rem] font-semibold leading-[0.95] tracking-[-0.055em] sm:text-[4rem] md:text-[4.75rem]">
-          Have a system to build? <span className="text-gradient">Let&apos;s talk.</span>
-        </h2>
-        <p className="mx-auto mt-6 max-w-md text-[1.0625rem] text-[rgb(222_242_238/0.75)]">
-          Open to full-stack and frontend roles. The quickest way to reach me is email.
-        </p>
-        <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <a href={`mailto:${profile.email}`} className="btn h-12 bg-[#e9f5f3] px-6 text-[0.9375rem] text-[#04110f] hover:bg-white">
-            <Icon name="letter-bold-duotone" /> {profile.email}
-          </a>
-          <a
-            href={profile.resumePdf}
-            download
-            className="btn h-12 border-[rgb(222_242_238/0.2)] bg-[rgb(222_242_238/0.06)] px-6 text-[0.9375rem] text-[#e9f5f3] hover:bg-[rgb(222_242_238/0.12)]"
+    <footer>
+      <section id="contact" aria-labelledby="contact-title" className="container-x py-20 text-center md:py-24">
+        <div className="card px-6 py-14 md:py-16" data-reveal>
+          <span className="kicker">Contact</span>
+          <h2
+            id="contact-title"
+            className="mx-auto mt-5 max-w-md text-[2rem] font-semibold leading-[1.05] tracking-[-0.04em] text-balance md:text-[2.75rem]"
           >
-            <Icon name="download-minimalistic-bold" /> Resume
-          </a>
+            Have a system to build? Let&apos;s talk.
+          </h2>
+          <p className="mx-auto mt-3 max-w-sm leading-relaxed text-muted">
+            Open to full-stack and frontend roles. The quickest way to reach me is email.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <a href={`mailto:${profile.email}`} className="btn btn-primary h-11 px-5">
+              <Icon name="letter-bold-duotone" /> Email me
+            </a>
+            <a href={profile.resumePdf} download className="btn btn-ghost h-11 px-5">
+              <Icon name="download-minimalistic-bold" /> Resume
+            </a>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 px-1 text-sm text-subtle">
-        <span className="flex items-center gap-2">
-          <Logo size="size-6" /> © {profile.name}
-        </span>
-        <span className="flex gap-5">
-          <a href={profile.github} target="_blank" rel="noopener noreferrer" className="hover:text-fg">
-            GitHub
-          </a>
-          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-fg">
-            LinkedIn
-          </a>
-          <a href="#top" className="hover:text-fg">
-            Back to top
-          </a>
-        </span>
+      <div className="border-t border-line">
+        <div className="container-x flex flex-wrap items-center justify-between gap-4 py-8 text-sm text-subtle">
+          <span className="flex items-center gap-2">
+            <Logo size="size-6" /> © Ronald Andrei Portugal
+          </span>
+          <span className="flex gap-5">
+            <a href={profile.github} target="_blank" rel="noopener noreferrer" className="hover:text-fg">
+              GitHub
+            </a>
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-fg">
+              LinkedIn
+            </a>
+            <a href="#top" className="hover:text-fg">
+              Back to top
+            </a>
+          </span>
+        </div>
       </div>
     </footer>
   );

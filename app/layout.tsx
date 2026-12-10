@@ -26,8 +26,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f3f7f6" },
-    { media: "(prefers-color-scheme: dark)", color: "#04110f" },
+    { media: "(prefers-color-scheme: light)", color: "#fafaf9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0b0a" },
   ],
 };
 
@@ -49,10 +49,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <div className="bg-scene" aria-hidden="true">
-          <div className="bg-dots" />
-          <div className="noise" />
-        </div>
         {children}
       </body>
     </html>

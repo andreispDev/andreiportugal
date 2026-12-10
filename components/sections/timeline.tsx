@@ -1,17 +1,16 @@
 import { Icon } from "@/components/icon";
-import { Split } from "@/components/section-head";
+import { Section } from "@/components/section-head";
 import { timeline } from "@/lib/resume";
 
 export function Timeline() {
   return (
-    <Split
+    <Section
       id="experience"
-      labelId="experience-title"
-      index="02 / Experience"
+      label="Experience"
       title="The road so far."
       sub="From college and an internship to building full-stack solutions."
     >
-      <div className="shell px-6 py-9 md:px-9" data-reveal>
+      <div className="card px-6 py-8 md:px-8" data-reveal>
         <div className="tl" data-timeline>
           <div className="tl-rail" aria-hidden="true">
             <div className="tl-fill" />
@@ -34,8 +33,8 @@ export function Timeline() {
                     <Icon name={t.icon} className="size-4 text-subtle" />
                     <h3 className="text-lg font-semibold tracking-[-0.02em]">{t.title}</h3>
                     {t.current && (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-2 py-0.5 text-[0.6875rem] text-brand-text">
-                        <span className="size-1.5 animate-pulse rounded-full bg-brand-text" /> now
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-line px-2 py-0.5 text-[0.6875rem] text-muted">
+                        <span className="dot size-1.5" /> now
                       </span>
                     )}
                   </div>
@@ -47,6 +46,6 @@ export function Timeline() {
           </ol>
         </div>
       </div>
-    </Split>
+    </Section>
   );
 }

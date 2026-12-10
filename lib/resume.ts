@@ -5,7 +5,7 @@ import type { BrandIconName, SolarIconName } from "./icons.generated";
 
 export const profile = {
   name: "Ronald Andrei S. Portugal",
-  shortName: "Andrei Portugal",
+  shortName: "Ronald Andrei Portugal",
   role: "Full-Stack Developer",
   location: "Santa Rosa, Laguna, Philippines",
   email: "andreispdev@gmail.com",
