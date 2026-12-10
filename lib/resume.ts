@@ -50,7 +50,17 @@ export const projects: Project[] = [
       "PostgreSQL row-level security so each office only sees its own data — including through the assistant.",
       "Email code sign-in, idle sign-out, rate limits and tests for data separation, shipped through staging.",
     ],
-    tech: ["Next.js", "React", "TypeScript", "PostgreSQL", "pgvector", "Redis", "Ollama", "Vitest", "GitHub Actions"],
+    tech: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "PostgreSQL",
+      "pgvector",
+      "Redis",
+      "Ollama",
+      "Vitest",
+      "GitHub Actions",
+    ],
   },
   {
     id: "awareness",
@@ -67,7 +77,16 @@ export const projects: Project[] = [
       "Real-time admin dashboard with notifications, charts, CSV export and account management.",
       "Strict CSP, Docker + HTTPS deployment, automated daily backups, CI and automated tests.",
     ],
-    tech: ["React", "TypeScript", "Node.js", "PostgreSQL", "Socket.IO", "Docker", "Caddy", "nginx"],
+    tech: [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL",
+      "Socket.IO",
+      "Docker",
+      "Caddy",
+      "nginx",
+    ],
   },
   {
     id: "monitoring",
@@ -84,11 +103,26 @@ export const projects: Project[] = [
       "Full-page map with category colors, legend, clusters ringed by category share and detail modals.",
       "Self-hosted AI assistant with permission-scoped similarity search, citation checks and prompt logging.",
     ],
-    tech: ["Laravel", "Livewire", "Flux UI", "Tailwind CSS", "PostgreSQL", "Leaflet", "ApexCharts", "Ollama", "pgvector"],
+    tech: [
+      "Laravel",
+      "Livewire",
+      "Flux UI",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "Leaflet",
+      "ApexCharts",
+      "Ollama",
+      "pgvector",
+    ],
   },
 ];
 
-export type AboutPoint = { icon: SolarIconName; tag: string; title: string; body: string };
+export type AboutPoint = {
+  icon: SolarIconName;
+  tag: string;
+  title: string;
+  body: string;
+};
 
 export const about: AboutPoint[] = [
   {
@@ -188,7 +222,8 @@ export const repos: Repo[] = [
     name: "BrainBox Reviewer",
     repo: "andreispDev/Brainbox-Reviewer",
     kind: "Study tool · live",
-    blurb: "Keeps Civil Service Exam review topics, notes and tutorial videos in one searchable, filterable place.",
+    blurb:
+      "Keeps Civil Service Exam review topics, notes and tutorial videos in one searchable, filterable place.",
     points: [],
     tech: ["React", "Vite", "Supabase"],
     language: "JavaScript",
@@ -212,16 +247,16 @@ export const timeline: TimelineEntry[] = [
     id: "fullstack",
     when: "2025 – Present",
     title: "Full-Stack Developer",
-    place: "Current role",
+    place: "Philippine Navy",
     icon: "case-minimalistic-bold-duotone",
     body: "Grew from maintaining systems and shipping enhancements to building complete solutions end to end.",
     current: true,
   },
   {
     id: "frontend",
-    when: "2023 – 2025",
+    when: "2023 – 2024",
     title: "Frontend Developer",
-    place: "Same team, before going full-stack",
+    place: "Philippine Navy",
     icon: "palette-round-bold-duotone",
     body: "My first role after college: building clean, responsive interfaces and improving the user experience of internal systems.",
   },
@@ -263,15 +298,39 @@ export const techGroups: TechGroup[] = [
     label: "Frontend",
     icon: "widget-5-bold-duotone",
     items: [
-      { name: "React", icon: "react", note: "Awareness platform and inventory UIs" },
-      { name: "Next.js", icon: "nextdotjs", note: "AI-powered inventory system" },
-      { name: "TypeScript", icon: "typescript", note: "Default across recent projects" },
+      {
+        name: "React",
+        icon: "react",
+        note: "Awareness platform and inventory UIs",
+      },
+      {
+        name: "Next.js",
+        icon: "nextdotjs",
+        note: "AI-powered inventory system",
+      },
+      {
+        name: "TypeScript",
+        icon: "typescript",
+        note: "Default across recent projects",
+      },
       { name: "JavaScript", icon: "javascript", note: "Where it all started" },
       { name: "HTML", icon: "html5", note: "Semantic, accessible markup" },
       { name: "CSS", icon: "css", note: "Theming and layout" },
-      { name: "Tailwind CSS", icon: "tailwindcss", note: "Shared component systems" },
-      { name: "Bootstrap", icon: "bootstrap", note: "Responsive layouts and components" },
-      { name: "shadcn/ui", icon: "shadcnui", note: "Accessible React primitives" },
+      {
+        name: "Tailwind CSS",
+        icon: "tailwindcss",
+        note: "Shared component systems",
+      },
+      {
+        name: "Bootstrap",
+        icon: "bootstrap",
+        note: "Responsive layouts and components",
+      },
+      {
+        name: "shadcn/ui",
+        icon: "shadcnui",
+        note: "Accessible React primitives",
+      },
     ],
   },
   {
@@ -281,7 +340,11 @@ export const techGroups: TechGroup[] = [
     items: [
       { name: "Node.js", icon: "nodedotjs", note: "Reporting platform API" },
       { name: "Express", icon: "express", note: "REST APIs" },
-      { name: "Socket.IO", icon: "socketdotio", note: "Real-time notifications" },
+      {
+        name: "Socket.IO",
+        icon: "socketdotio",
+        note: "Real-time notifications",
+      },
     ],
   },
   {
@@ -289,9 +352,17 @@ export const techGroups: TechGroup[] = [
     label: "Database",
     icon: "database-bold-duotone",
     items: [
-      { name: "PostgreSQL", icon: "postgresql", note: "Primary DB, row-level security" },
+      {
+        name: "PostgreSQL",
+        icon: "postgresql",
+        note: "Primary DB, row-level security",
+      },
       { name: "MySQL", icon: "mysql", note: "Relational database work" },
-      { name: "Drizzle ORM", icon: "drizzle", note: "Type-safe SQL in TypeScript" },
+      {
+        name: "Drizzle ORM",
+        icon: "drizzle",
+        note: "Type-safe SQL in TypeScript",
+      },
     ],
   },
   {
@@ -299,8 +370,16 @@ export const techGroups: TechGroup[] = [
     label: "Tools",
     icon: "settings-minimalistic-bold-duotone",
     items: [
-      { name: "Docker", icon: "docker", note: "Deploys with HTTPS and backups" },
-      { name: "GitHub Actions", icon: "githubactions", note: "CI type checks and tests" },
+      {
+        name: "Docker",
+        icon: "docker",
+        note: "Deploys with HTTPS and backups",
+      },
+      {
+        name: "GitHub Actions",
+        icon: "githubactions",
+        note: "CI type checks and tests",
+      },
       { name: "Git", icon: "git", note: "Staging branch before main" },
       { name: "GitHub", icon: "github", note: "Code review and CI" },
       { name: "GitLab", icon: "gitlab", note: "Team repositories" },
@@ -327,8 +406,16 @@ export const interests: { curious: Interest[]; offline: Interest[] } = {
   ],
   offline: [
     { icon: "gamepad-bold-duotone", title: "PC gaming", body: "Mostly Dota 2" },
-    { icon: "basketball-bold-duotone", title: "Basketball", body: "Playing the game" },
-    { icon: "headphones-round-sound-bold-duotone", title: "Music", body: "Always in the background" },
+    {
+      icon: "basketball-bold-duotone",
+      title: "Basketball",
+      body: "Playing the game",
+    },
+    {
+      icon: "headphones-round-sound-bold-duotone",
+      title: "Music",
+      body: "Always in the background",
+    },
   ],
 };
 
@@ -341,7 +428,8 @@ export const security = [
 ];
 
 export const education = {
-  degree: "Bachelor of Science in Information Technology, Major in Web and Mobile Development",
+  degree:
+    "Bachelor of Science in Information Technology, Major in Web and Mobile Development",
   school: "Laguna State Polytechnic University, Los Baños Campus",
   years: "2019 – 2023",
 };
@@ -374,7 +462,10 @@ export function resumeContext(): string {
     "  • Monitoring: fixed cards and table rows lagging behind theme changes by suspending transitions; fixed unreadable dark-mode dropdowns; redesigned sign-in screens and sign-in code email; blocked double submits; added an interface size setting applied before first paint; per-user saved map colors; dashboard widget per category with its own permission; manual testing before merges.",
     "",
     "PUBLIC GITHUB PROJECTS (github.com/andreispDev):",
-    ...repos.map((r) => `- ${r.name} (${r.kind})${r.live ? ` — live at ${r.live}` : ""}: ${r.blurb} Tech: ${r.tech.join(", ")}.`),
+    ...repos.map(
+      (r) =>
+        `- ${r.name} (${r.kind})${r.live ? ` — live at ${r.live}` : ""}: ${r.blurb} Tech: ${r.tech.join(", ")}.`,
+    ),
     "",
     "TECHNICAL SKILLS:",
     "Languages: TypeScript, JavaScript, SQL, HTML, CSS",

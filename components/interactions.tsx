@@ -17,14 +17,22 @@ export function Interactions() {
       { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
     );
     // Number each child of a staggered group so CSS can delay them one after another.
-    document.querySelectorAll<HTMLElement>("[data-stagger]").forEach((group) => {
-      Array.from(group.children).forEach((child, i) => (child as HTMLElement).style.setProperty("--i", String(i)));
-    });
-    document.querySelectorAll("[data-reveal]").forEach((el) => reveal.observe(el));
+    document
+      .querySelectorAll<HTMLElement>("[data-stagger]")
+      .forEach((group) => {
+        Array.from(group.children).forEach((child, i) =>
+          (child as HTMLElement).style.setProperty("--i", String(i)),
+        );
+      });
+    document
+      .querySelectorAll("[data-reveal]")
+      .forEach((el) => reveal.observe(el));
 
     // Count numbers up from zero the first time they scroll into view.
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const counters = Array.from(document.querySelectorAll<HTMLElement>("[data-count]"));
+    const counters = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-count]"),
+    );
     const counted = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
@@ -62,7 +70,9 @@ export function Interactions() {
     document.addEventListener("pointermove", onPointer, { passive: true });
 
     const timeline = document.querySelector<HTMLElement>("[data-timeline]");
-    const items = timeline ? Array.from(timeline.querySelectorAll<HTMLElement>("[data-tl-item]")) : [];
+    const items = timeline
+      ? Array.from(timeline.querySelectorAll<HTMLElement>("[data-tl-item]"))
+      : [];
     let frame = 0;
     const update = () => {
       frame = 0;
