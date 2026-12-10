@@ -1,9 +1,6 @@
 import { Icon } from "@/components/icon";
 import { Section } from "@/components/section-head";
 import { TechChip } from "@/components/tech-chip";
-import { Thumb } from "@/components/thumb";
-import invDark from "@/assets/projects/inventory-dashboard-dark.webp";
-import invLight from "@/assets/projects/inventory-dashboard-light.webp";
 import { clientProjects, profile, projects, type Project } from "@/lib/resume";
 
 const ask = (subject: string) =>
@@ -12,16 +9,6 @@ const ask = (subject: string) =>
 function Row({ p }: { p: Project }) {
   return (
     <li className="group">
-      {p.id === "inventory" && (
-        <Thumb
-          alt={`${p.title} dashboard`}
-          light={invLight}
-          dark={invDark}
-          icon="lock-keyhole-minimalistic-bold-duotone"
-          note=""
-          className="aspect-[2/1]"
-        />
-      )}
       <div className="grid gap-4 p-6 md:grid-cols-[1fr_1.1fr] md:gap-8">
         <div className="flex flex-col">
           <span className="mb-4 grid size-10 place-items-center rounded-xl border border-line bg-accent-soft">
