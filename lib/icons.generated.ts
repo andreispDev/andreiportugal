@@ -89,7 +89,12 @@ export const brandHex = {
   "shadcnui": "000000",
   "caddy": "1F88C0",
   "nginx": "009639",
-  "bootstrap": "7952B3"
+  "bootstrap": "7952B3",
+  "vite": "9135FF",
+  "supabase": "3FCF8E",
+  "expo": "1C2024",
+  "pnpm": "F69220",
+  "astro": "BC52EE"
 } as const;
 
 export type BrandIconName = keyof typeof brandHex;

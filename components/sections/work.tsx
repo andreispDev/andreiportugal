@@ -1,5 +1,6 @@
 import { Icon } from "@/components/icon";
 import { Section } from "@/components/section-head";
+import { TechChip } from "@/components/tech-chip";
 import { clientProjects, profile, projects, type Project } from "@/lib/resume";
 
 const ask = (subject: string) => `mailto:${profile.email}?subject=${encodeURIComponent(subject)}`;
@@ -8,6 +9,9 @@ function Row({ p }: { p: Project }) {
   return (
     <li className="grid gap-4 p-6 md:grid-cols-[1fr_1.1fr] md:gap-8">
       <div className="flex flex-col">
+        <span className="mb-4 grid size-10 place-items-center rounded-xl border border-line bg-accent-soft">
+          <Icon name={p.icon} className="size-5 text-brand-text" />
+        </span>
         <p className="text-xs text-subtle">
           {p.role}
           {p.period && ` · ${p.period}`}
@@ -16,9 +20,7 @@ function Row({ p }: { p: Project }) {
         <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{p.blurb}</p>
         <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies">
           {p.tech.slice(0, 5).map((t) => (
-            <li key={t} className="chip">
-              {t}
-            </li>
+            <TechChip key={t} name={t} />
           ))}
         </ul>
         <a
@@ -60,7 +62,9 @@ export function Work() {
       <ul className="grid-lines mt-4 sm:grid-cols-3" data-reveal>
         {clientProjects.map((p) => (
           <li key={p.id} className="flex flex-col p-5">
-            <Icon name={p.icon} className="size-5 text-brand-text" />
+            <span className="grid size-10 place-items-center rounded-xl border border-line bg-accent-soft">
+              <Icon name={p.icon} className="size-5 text-brand-text" />
+            </span>
             <p className="mt-4 font-semibold tracking-[-0.02em]">{p.title}</p>
             <p className="mt-1.5 text-sm leading-relaxed text-muted">{p.blurb}</p>
             <a

@@ -15,7 +15,7 @@ export function Stack() {
             <ul className="flex flex-wrap items-center gap-x-7 gap-y-5">
               {g.items.map((t) => (
                 <li key={t.name} className="stack-item group relative grid place-items-center">
-                  <BrandIcon name={t.icon} className="size-7" />
+                  <BrandIcon name={t.icon} className="logo-color size-7" />
                   <span className="stack-tip">
                     <span className="font-medium text-fg">{t.name}</span> · {t.note}
                   </span>

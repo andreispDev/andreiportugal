@@ -73,7 +73,7 @@ const BRANDS = [
   "nextdotjs", "livewire", "tailwindcss", "leaflet", "nodedotjs", "express",
   "laravel", "socketdotio", "mysql", "redis", "drizzle", "ollama", "docker",
   "githubactions", "vitest", "jest", "git", "github", "gitlab", "shadcnui",
-  "caddy", "nginx", "bootstrap",
+  "caddy", "nginx", "bootstrap", "vite", "supabase", "expo", "pnpm", "astro", "nodedotjs",
 ];
 
 // Every icon becomes a <symbol> in one cacheable sprite, referenced with <use>,
