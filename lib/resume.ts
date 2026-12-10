@@ -117,40 +117,6 @@ export const about: AboutPoint[] = [
   },
 ];
 
-// Freelance work for clients, separate from the systems built at work.
-export const clientProjects: Project[] = [
-  {
-    id: "pos",
-    title: "Point-of-Sale System",
-    role: "Client project",
-    org: "Client",
-    icon: "cart-large-2-bold-duotone",
-    blurb: "A POS system built for a client to handle sales and day-to-day transactions at the counter.",
-    highlights: [],
-    tech: [],
-  },
-  {
-    id: "funeral",
-    title: "Funeral Service Appointment System",
-    role: "Client project",
-    org: "Client",
-    icon: "calendar-mark-bold-duotone",
-    blurb: "An appointment system for a funeral service, so families can book and the staff can manage schedules.",
-    highlights: [],
-    tech: [],
-  },
-  {
-    id: "webpages",
-    title: "Client Web Pages",
-    role: "Client project",
-    org: "Client",
-    icon: "monitor-bold-duotone",
-    blurb: "Websites and landing pages designed and built for clients.",
-    highlights: [],
-    tech: [],
-  },
-];
-
 // Public repositories on GitHub, picked for what a visitor can open and try.
 export type Repo = {
   id: string;
@@ -218,17 +184,6 @@ export const repos: Repo[] = [
     status: "Foundation milestone",
   },
   {
-    id: "mintflow",
-    name: "MintFlow",
-    repo: "andreispDev/MintFlow",
-    kind: "Admin dashboard · live",
-    blurb: "Team dashboard with sign-in, role-based access for admins, managers and employees, and project and task management.",
-    points: [],
-    tech: ["React", "Supabase", "Tailwind CSS"],
-    language: "JavaScript",
-    live: "https://mint-flow-peach.vercel.app/",
-  },
-  {
     id: "brainbox",
     name: "BrainBox Reviewer",
     repo: "andreispDev/Brainbox-Reviewer",
@@ -238,16 +193,6 @@ export const repos: Repo[] = [
     tech: ["React", "Vite", "Supabase"],
     language: "JavaScript",
     live: "https://brainbox-reviewer.vercel.app",
-  },
-  {
-    id: "monorepo",
-    name: "Full-Stack Monorepo Starter",
-    repo: "andreispDev/Full-Stack-Monorepo-Starter",
-    kind: "Starter kit",
-    blurb: "Astro marketing site, React dashboard and Express API sharing validators and utilities through npm workspaces.",
-    points: [],
-    tech: ["Astro", "React", "Express", "MySQL"],
-    language: "TypeScript",
   },
 ];
 
@@ -427,9 +372,6 @@ export function resumeContext(): string {
     "  • Inventory: fixed GitHub Actions type checks that failed because Next.js route types were not generated on a clean machine.",
     "  • Awareness: moved report encryption off the main request path; server-side search, filtering and paging; reworked rate limits so personnel sharing one public IP could still submit.",
     "  • Monitoring: fixed cards and table rows lagging behind theme changes by suspending transitions; fixed unreadable dark-mode dropdowns; redesigned sign-in screens and sign-in code email; blocked double submits; added an interface size setting applied before first paint; per-user saved map colors; dashboard widget per category with its own permission; manual testing before merges.",
-    "",
-    "CLIENT PROJECTS (freelance):",
-    ...clientProjects.map((p) => `- ${p.title}: ${p.blurb}`),
     "",
     "PUBLIC GITHUB PROJECTS (github.com/andreispDev):",
     ...repos.map((r) => `- ${r.name} (${r.kind})${r.live ? ` — live at ${r.live}` : ""}: ${r.blurb} Tech: ${r.tech.join(", ")}.`),

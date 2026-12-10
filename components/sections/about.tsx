@@ -10,7 +10,7 @@ export function About() {
       title="A bit about me."
       sub="Frontend first, then the backend, now DevOps. Each step taught me more about how the whole system fits."
     >
-      <ol className="grid-lines sm:grid-cols-2" data-reveal>
+      <ol className="grid-lines sm:grid-cols-2" data-reveal data-stagger>
         {about.map((a) => (
           <li key={a.title} className="p-6">
             <div className="flex items-center justify-between gap-4">

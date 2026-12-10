@@ -5,7 +5,7 @@ import { techGroups } from "@/lib/resume";
 export function Stack() {
   return (
     <Section id="stack" label="Stack" title="What I build with." sub="Hover a logo to see what it is and where I've used it.">
-      <div className="grid-lines" data-reveal>
+      <div className="grid-lines" data-reveal data-stagger>
         {techGroups.map((g) => (
           <div key={g.id} className="grid gap-5 p-6 sm:grid-cols-[9rem_1fr] sm:items-center">
             <h3 className="flex items-center gap-2 text-sm font-medium">

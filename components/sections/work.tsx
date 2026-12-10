@@ -1,7 +1,7 @@
 import { Icon } from "@/components/icon";
 import { Section } from "@/components/section-head";
 import { TechChip } from "@/components/tech-chip";
-import { clientProjects, profile, projects, type Project } from "@/lib/resume";
+import { profile, projects, type Project } from "@/lib/resume";
 
 const ask = (subject: string) =>
   `mailto:${profile.email}?subject=${encodeURIComponent(subject)}`;
@@ -63,35 +63,12 @@ export function Work() {
       title="Systems I build at work."
       sub="Internal tools used every day by the teams I work with. The code is private, so I walk through them on request."
     >
-      <ul className="grid-lines" data-reveal>
+      <ul className="grid-lines" data-reveal data-stagger>
         {projects.map((p) => (
           <Row key={p.id} p={p} />
         ))}
       </ul>
 
-      <h3 className="mt-12 text-center text-sm text-subtle" data-reveal>
-        Client projects
-      </h3>
-      <ul className="grid-lines mt-4 sm:grid-cols-3" data-reveal>
-        {clientProjects.map((p) => (
-          <li key={p.id} className="flex flex-col p-5">
-            <span className="grid size-10 place-items-center rounded-xl border border-line bg-accent-soft">
-              <Icon name={p.icon} className="size-5 text-brand-text" />
-            </span>
-            <p className="mt-4 font-semibold tracking-[-0.02em]">{p.title}</p>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted">
-              {p.blurb}
-            </p>
-            <a
-              href={ask(`About: ${p.title}`)}
-              className="mt-auto flex w-fit items-center gap-1 pt-4 text-sm font-medium hover:text-brand-text"
-            >
-              Ask about it{" "}
-              <Icon name="arrow-right-linear" className="size-3.5" />
-            </a>
-          </li>
-        ))}
-      </ul>
     </Section>
   );
 }

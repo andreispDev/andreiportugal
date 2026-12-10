@@ -19,3 +19,19 @@ export async function getContributions(): Promise<{ total: number; days: Day[] }
     return null;
   }
 }
+
+// All-time contributions, summed across every year on the public profile.
+export async function getTotalContributions(): Promise<number | null> {
+  "use cache";
+  cacheLife("hours");
+  try {
+    const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${GITHUB_USER}`, {
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as { total: Record<string, number> };
+    return Object.values(data.total).reduce((a, b) => a + b, 0);
+  } catch {
+    return null;
+  }
+}

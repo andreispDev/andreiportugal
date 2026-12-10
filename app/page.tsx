@@ -5,6 +5,7 @@ import { Logo } from "@/components/logo";
 import { About } from "@/components/sections/about";
 import { GithubActivity } from "@/components/sections/github";
 import { Hero } from "@/components/sections/hero";
+import { Stats } from "@/components/sections/stats";
 import { Interests } from "@/components/sections/interests";
 import { Repos } from "@/components/sections/repos";
 import { Work } from "@/components/sections/work";
@@ -75,6 +76,7 @@ export default function Home() {
       />
       <main id="main">
         <Hero />
+        <Stats />
         <Repos />
         <Work />
         <About />

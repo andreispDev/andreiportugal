@@ -16,7 +16,41 @@ export function Interactions() {
       },
       { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
     );
+    // Number each child of a staggered group so CSS can delay them one after another.
+    document.querySelectorAll<HTMLElement>("[data-stagger]").forEach((group) => {
+      Array.from(group.children).forEach((child, i) => (child as HTMLElement).style.setProperty("--i", String(i)));
+    });
     document.querySelectorAll("[data-reveal]").forEach((el) => reveal.observe(el));
+
+    // Count numbers up from zero the first time they scroll into view.
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const counters = Array.from(document.querySelectorAll<HTMLElement>("[data-count]"));
+    const counted = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          counted.unobserve(e.target);
+          const el = e.target as HTMLElement;
+          const to = Number(el.dataset.count);
+          const t0 = performance.now();
+          const dur = 1400;
+          const tick = (now: number) => {
+            const k = Math.min(1, (now - t0) / dur);
+            const eased = 1 - Math.pow(1 - k, 4);
+            el.textContent = Math.round(to * eased).toLocaleString("en-US");
+            if (k < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        }
+      },
+      { threshold: 0.5 },
+    );
+    if (!still) {
+      for (const el of counters) {
+        el.textContent = "0";
+        counted.observe(el);
+      }
+    }
 
     const onPointer = (e: PointerEvent) => {
       const card = (e.target as Element).closest<HTMLElement>(".card");
@@ -53,6 +87,7 @@ export function Interactions() {
 
     return () => {
       reveal.disconnect();
+      counted.disconnect();
       document.removeEventListener("pointermove", onPointer);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);

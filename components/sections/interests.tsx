@@ -5,7 +5,7 @@ import { interests } from "@/lib/resume";
 export function Interests() {
   return (
     <Section id="interests" label="Interests" title="Beyond the commits.">
-      <ul className="grid-lines grid-cols-6" data-reveal>
+      <ul className="grid-lines grid-cols-6" data-reveal data-stagger>
         {interests.curious.map((it) => (
           <li key={it.title} className="col-span-6 p-6 sm:col-span-3">
             <p className="flex items-center gap-2 font-semibold tracking-[-0.02em]">

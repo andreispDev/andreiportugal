@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Words } from "@/components/words";
 
 // Every section opens the same way: a small label, a centered title, one line of context.
 export function Section({
@@ -25,7 +26,7 @@ export function Section({
           id={titleId}
           className="mt-5 text-[2rem] font-semibold leading-[1.08] tracking-[-0.04em] text-balance md:text-[2.5rem]"
         >
-          {title}
+          {typeof title === "string" ? <Words text={title} /> : title}
         </h2>
         {sub && <p className="mt-3 leading-relaxed text-muted text-pretty">{sub}</p>}
         {action && <div className="mt-6 flex justify-center">{action}</div>}

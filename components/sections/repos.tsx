@@ -2,7 +2,6 @@ import type { StaticImageData } from "next/image";
 import brainbox from "@/assets/projects/brainbox.webp";
 import casacrumb from "@/assets/projects/casacrumb.webp";
 import kahel from "@/assets/projects/kahel.webp";
-import mintflow from "@/assets/projects/mintflow.webp";
 import { BrandIcon, Icon } from "@/components/icon";
 import { Section } from "@/components/section-head";
 import { TechChip } from "@/components/tech-chip";
@@ -10,10 +9,9 @@ import { Thumb } from "@/components/thumb";
 import type { SolarIconName } from "@/lib/icons.generated";
 import { profile, repos, type Repo } from "@/lib/resume";
 
-const SHOTS: Record<string, StaticImageData> = { kahel, casacrumb, mintflow, brainbox };
+const SHOTS: Record<string, StaticImageData> = { kahel, casacrumb, brainbox };
 const NO_SHOT: Record<string, { icon: SolarIconName; note: string }> = {
   store: { icon: "cart-large-2-bold-duotone", note: "In progress, preview soon" },
-  monorepo: { icon: "layers-minimalistic-bold-duotone", note: "Starter kit, see the code" },
 };
 
 const LANG = { TypeScript: "#3178c6", JavaScript: "#d4b830" } as const;
@@ -159,7 +157,7 @@ export function Repos() {
         {featured.map((r) => (
           <Showcase key={r.id} r={r} />
         ))}
-        <ul className="grid-lines" data-reveal>
+        <ul className="grid-lines" data-reveal data-stagger>
           {others.map((r) => (
             <Row key={r.id} r={r} />
           ))}
